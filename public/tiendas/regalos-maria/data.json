@@ -1,0 +1,23 @@
+{
+  "nombre": "Regalos María",
+  "descripcion": "Regalos navideños hechos con cariño · La Paz",
+  "whatsapp": "59170000000",
+  "moneda": "Bs",
+  "logo": "img/logo.svg",
+  "colorPrimario": "#b3261e",
+  "horario": "Lun a Sáb, 9:00 – 20:00",
+  "direccion": "Sopocachi, La Paz",
+  "entrega": ["Retiro en tienda", "Envío a domicilio"],
+  "productos": [
+    { "id": "caja-sorpresa", "nombre": "Caja sorpresa navideña", "precio": 120, "foto": "img/caja.svg", "categoria": "Cajas de regalo", "descripcion": "Taza, chocolate, galletas y una tarjeta escrita a mano. Lista para regalar." },
+    { "id": "canasta-familiar", "nombre": "Canasta familiar", "precio": 280, "foto": "img/canasta.svg", "categoria": "Cajas de regalo", "descripcion": "Panetón, chocolates, vino y dulces para compartir en familia." },
+    { "id": "taza-navidena", "nombre": "Taza navideña personalizada", "precio": 45, "foto": "img/taza.svg", "categoria": "Tazas", "descripcion": "Taza de cerámica con el nombre que elijas. Indícalo en la nota del pedido." },
+    { "id": "vela-canela", "nombre": "Vela aromática de canela", "precio": 35, "foto": "img/vela.svg", "categoria": "Decoración" },
+    { "id": "esferas-pack", "nombre": "Pack de 6 esferas", "precio": 60, "foto": "img/esferas.svg", "categoria": "Decoración" },
+    { "id": "reno-peluche", "nombre": "Reno de peluche", "precio": 75, "foto": "img/reno.svg", "categoria": "Peluches", "disponible": false },
+    { "id": "galletas-jengibre", "nombre": "Galletas de jengibre (12 u.)", "precio": 40, "foto": "img/galletas.svg", "categoria": "Dulces" },
+    { "id": "chocolate-artesanal", "nombre": "Chocolate artesanal 70%", "precio": 30, "foto": "img/chocolate.svg", "categoria": "Dulces" },
+    { "id": "calcetines-navidad", "nombre": "Calcetines navideños", "precio": 25, "foto": "img/calcetines.svg", "categoria": "Ropa" },
+    { "id": "tarjeta-mano", "nombre": "Tarjeta escrita a mano", "precio": null, "foto": "img/tarjeta.svg", "categoria": "Extras", "descripcion": "El precio depende del diseño; te lo confirmamos por WhatsApp." }
+  ]
+}
