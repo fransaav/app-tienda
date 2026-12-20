@@ -1,23 +1,45 @@
 {
   "nombre": "Regalos María",
-  "descripcion": "Regalos navideños hechos con cariño · La Paz",
+  "descripcion": "Regalos navideños hechos con cariño en La Paz. Arma tu pedido y te lo confirmamos por WhatsApp.",
   "whatsapp": "59170000000",
   "moneda": "Bs",
   "logo": "img/logo.svg",
-  "colorPrimario": "#b3261e",
+  "colores": { "primario": "#14c47a", "secundario": "#0b8db3", "acento": "#b8f53c" },
+  "portada": {
+    "etiqueta": "Temporada navideña",
+    "titulo": "Regalos María",
+    "insignia": { "arriba": "Envío en", "grande": "24h", "abajo": "La Paz" }
+  },
+  "vista": "filas",
+  "fotosSinFondo": true,
   "horario": "Lun a Sáb, 9:00 – 20:00",
   "direccion": "Sopocachi, La Paz",
   "entrega": ["Retiro en tienda", "Envío a domicilio"],
   "productos": [
-    { "id": "caja-sorpresa", "nombre": "Caja sorpresa navideña", "precio": 120, "foto": "img/caja.svg", "categoria": "Cajas de regalo", "descripcion": "Taza, chocolate, galletas y una tarjeta escrita a mano. Lista para regalar." },
-    { "id": "canasta-familiar", "nombre": "Canasta familiar", "precio": 280, "foto": "img/canasta.svg", "categoria": "Cajas de regalo", "descripcion": "Panetón, chocolates, vino y dulces para compartir en familia." },
-    { "id": "taza-navidena", "nombre": "Taza navideña personalizada", "precio": 45, "foto": "img/taza.svg", "categoria": "Tazas", "descripcion": "Taza de cerámica con el nombre que elijas. Indícalo en la nota del pedido." },
-    { "id": "vela-canela", "nombre": "Vela aromática de canela", "precio": 35, "foto": "img/vela.svg", "categoria": "Decoración" },
-    { "id": "esferas-pack", "nombre": "Pack de 6 esferas", "precio": 60, "foto": "img/esferas.svg", "categoria": "Decoración" },
+    {
+      "id": "caja-sorpresa", "nombre": "Caja sorpresa", "subtitulo": "Lista para regalar",
+      "precio": 120, "foto": "img/caja.svg", "categoria": "Cajas de regalo",
+      "descripcion": "Taza, chocolate, galletas y una tarjeta escrita a mano, en una caja decorada con lazo.",
+      "detalles": { "Incluye": "Taza, chocolate, galletas y tarjeta", "Tamaño": "25 × 25 × 12 cm", "Entrega": "En 24 horas" }
+    },
+    {
+      "id": "canasta-familiar", "nombre": "Canasta familiar", "subtitulo": "Para compartir en Navidad",
+      "precio": 280, "precioAntes": 320, "nota": "Precio de temporada", "foto": "img/canasta.svg", "categoria": "Cajas de regalo",
+      "descripcion": "Panetón, chocolates, vino y dulces surtidos en una canasta de mimbre.",
+      "detalles": { "Incluye": "Panetón, vino y dulces", "Personas": "4 a 6" }
+    },
+    {
+      "id": "taza-navidena", "nombre": "Taza personalizada", "subtitulo": "Con el nombre que elijas",
+      "precio": 45, "foto": "img/taza.svg", "categoria": "Tazas",
+      "descripcion": "Taza de cerámica con diseño navideño. Escribe el nombre en la nota del pedido.",
+      "detalles": { "Material": "Cerámica", "Capacidad": "350 ml" }
+    },
+    { "id": "vela-canela", "nombre": "Vela de canela", "subtitulo": "Aroma navideño", "precio": 35, "foto": "img/vela.svg", "categoria": "Decoración", "descripcion": "Vela de cera de soya en frasco de vidrio, unas 30 horas de duración." },
+    { "id": "esferas-pack", "nombre": "Pack de 6 esferas", "precio": 60, "foto": "img/esferas.svg", "categoria": "Decoración", "detalles": { "Cantidad": "6 unidades", "Medida": "8 cm" } },
     { "id": "reno-peluche", "nombre": "Reno de peluche", "precio": 75, "foto": "img/reno.svg", "categoria": "Peluches", "disponible": false },
-    { "id": "galletas-jengibre", "nombre": "Galletas de jengibre (12 u.)", "precio": 40, "foto": "img/galletas.svg", "categoria": "Dulces" },
-    { "id": "chocolate-artesanal", "nombre": "Chocolate artesanal 70%", "precio": 30, "foto": "img/chocolate.svg", "categoria": "Dulces" },
-    { "id": "calcetines-navidad", "nombre": "Calcetines navideños", "precio": 25, "foto": "img/calcetines.svg", "categoria": "Ropa" },
+    { "id": "galletas-jengibre", "nombre": "Galletas de jengibre", "subtitulo": "12 unidades", "precio": 40, "foto": "img/galletas.svg", "categoria": "Dulces", "descripcion": "Horneadas el mismo día, decoradas a mano." },
+    { "id": "chocolate-artesanal", "nombre": "Chocolate artesanal", "subtitulo": "70% cacao boliviano", "precio": 30, "foto": "img/chocolate.svg", "categoria": "Dulces" },
+    { "id": "calcetines-navidad", "nombre": "Calcetines navideños", "precio": 25, "foto": "img/calcetines.svg", "categoria": "Ropa", "detalles": { "Talla": "Única" } },
     { "id": "tarjeta-mano", "nombre": "Tarjeta escrita a mano", "precio": null, "foto": "img/tarjeta.svg", "categoria": "Extras", "descripcion": "El precio depende del diseño; te lo confirmamos por WhatsApp." }
   ]
 }

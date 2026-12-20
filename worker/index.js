@@ -73,7 +73,7 @@ async function paginaTienda(request, env, slug, url, baseArchivos) {
   const res = new HTMLRewriter()
     .on('title', { element: (e) => e.setInnerContent(titulo) })
     .on('meta[name="description"]', atributo('content', descripcion))
-    .on('meta[name="theme-color"]', atributo('content', tienda.colorPrimario || '#1f7a4d'))
+    .on('meta[name="theme-color"]', atributo('content', tienda.colores?.primario || tienda.colorPrimario || '#14c47a'))
     .on('meta[property="og:title"]', atributo('content', titulo))
     .on('meta[property="og:description"]', atributo('content', descripcion))
     .on('meta[property="og:image"]', atributo('content', imagenUrl))

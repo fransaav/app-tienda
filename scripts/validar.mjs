@@ -41,7 +41,13 @@ for (const slug of slugs) {
     error(slug, '"whatsapp" debe ser el número internacional solo con dígitos, ej. 59171234567')
   }
   if (!t.moneda) aviso(slug, 'falta "moneda" (ej. "Bs")')
-  if (t.colorPrimario && !/^#[0-9a-f]{6}$/i.test(t.colorPrimario)) error(slug, '"colorPrimario" debe ser #rrggbb')
+  const hex = /^#[0-9a-f]{6}$/i
+  if (t.colorPrimario && !hex.test(t.colorPrimario)) error(slug, '"colorPrimario" debe ser #rrggbb')
+  for (const [k, v] of Object.entries(t.colores || {})) {
+    if (!['primario', 'secundario', 'acento'].includes(k)) aviso(slug, `"colores.${k}" no se usa`)
+    else if (!hex.test(v)) error(slug, `"colores.${k}" debe ser #rrggbb`)
+  }
+  if (t.vista && !['filas', 'grilla'].includes(t.vista)) error(slug, '"vista" debe ser "filas" o "grilla"')
   if (t.entrega && !Array.isArray(t.entrega)) error(slug, '"entrega" debe ser una lista')
   revisarArchivo(t.logo, 'logo')
   revisarArchivo(t.imagenCompartir, 'imagenCompartir')
@@ -63,6 +69,12 @@ for (const slug of slugs) {
     if (!p.nombre) error(slug, `${ref}: falta "nombre"`)
     if (p.precio !== null && !(typeof p.precio === 'number' && p.precio >= 0)) {
       error(slug, `${ref}: "precio" debe ser un número (o null para "Consultar")`)
+    }
+    if (p.precioAntes != null && !(typeof p.precioAntes === 'number' && p.precioAntes > (p.precio ?? 0))) {
+      error(slug, `${ref}: "precioAntes" debe ser un número mayor que "precio"`)
+    }
+    if (p.detalles != null && (typeof p.detalles !== 'object' || Array.isArray(p.detalles))) {
+      error(slug, `${ref}: "detalles" debe ser un objeto, ej. { "Material": "Cerámica" }`)
     }
     if (!p.foto) error(slug, `${ref}: falta "foto"`)
     else revisarArchivo(p.foto, ref)

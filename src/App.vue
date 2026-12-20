@@ -1,6 +1,8 @@
 <script setup>
 import { estado, ubicacion, archivo } from './lib/tienda.js'
+import { useRoute } from 'vue-router'
 import BarraCarrito from './components/BarraCarrito.vue'
+const ruta = useRoute()
 const recargar = () => window.location.reload()
 </script>
 
@@ -23,8 +25,8 @@ const recargar = () => window.location.reload()
   </div>
 
   <template v-else>
-    <header class="cabecera">
-      <RouterLink to="/" class="marca">
+    <header v-if="ruta.path !== '/'" class="cabecera">
+      <RouterLink to="/" class="marca-tienda">
         <img v-if="estado.tienda.logo" :src="archivo(estado.tienda.logo)" alt="" class="logo" />
         <div>
           <strong>{{ estado.tienda.nombre }}</strong>

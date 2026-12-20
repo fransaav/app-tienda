@@ -11,6 +11,8 @@
     "validar": "node scripts/validar.mjs"
   },
   "dependencies": {
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
     "qrcode": "^1.5.4",
     "vue": "^3.5.48",
     "vue-router": "^5.7.6"

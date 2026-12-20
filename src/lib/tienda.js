@@ -43,15 +43,23 @@ export async function cargarTienda() {
     data.productos = (data.productos || []).map((p) => ({ disponible: true, ...p }))
     estado.tienda = data
     document.title = data.nombre
-    if (data.colorPrimario) {
-      document.documentElement.style.setProperty('--color', data.colorPrimario)
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', data.colorPrimario)
-    }
+    aplicarColores(data)
   } catch (e) {
     estado.error = e.message === 'no-encontrada' ? 'no-encontrada' : 'red'
   } finally {
     estado.cargando = false
   }
+}
+
+// Paleta: "colores": { "primario", "secundario", "acento" }.
+// "colorPrimario" (formato anterior) se sigue aceptando.
+function aplicarColores(data) {
+  const c = { primario: data.colorPrimario, ...data.colores }
+  const raiz = document.documentElement.style
+  if (c.primario) raiz.setProperty('--color', c.primario)
+  if (c.secundario) raiz.setProperty('--color2', c.secundario)
+  if (c.acento) raiz.setProperty('--acento', c.acento)
+  if (c.primario) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c.primario)
 }
 
 const formatos = {}

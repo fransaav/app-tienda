@@ -2,6 +2,11 @@ import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import App from './App.vue'
 import { ubicacion, cargarTienda } from './lib/tienda.js'
+import '@fontsource/oswald/latin-600.css'
+import '@fontsource/oswald/latin-700.css'
+import '@fontsource/poppins/latin-400.css'
+import '@fontsource/poppins/latin-500.css'
+import '@fontsource/poppins/latin-600.css'
 import './estilos.css'
 
 const routes = ubicacion.slug
@@ -21,4 +26,6 @@ const router = createRouter({
 })
 
 cargarTienda()
-createApp(App).use(router).mount('#app')
+const app = createApp(App).use(router)
+// Montar cuando la ruta inicial esté resuelta evita que la barra del carrito parpadee al cargar /carrito.
+router.isReady().then(() => app.mount('#app'))

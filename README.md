@@ -59,7 +59,16 @@ No hace falta tocar DNS ni Cloudflare: el subdominio funciona en cuanto se publi
   "moneda": "Bs",
   "logo": "img/logo.webp",
   "imagenCompartir": "img/portada.jpg",   // vista previa en WhatsApp (JPG/PNG/WebP, ~1200×630)
-  "colorPrimario": "#b3261e",
+  "colores": {                            // degradado (primario → secundario) y acento lima
+    "primario": "#14c47a", "secundario": "#0b8db3", "acento": "#b8f53c"
+  },
+  "portada": {                            // opcional
+    "etiqueta": "Temporada navideña",     // texto pequeño sobre el título
+    "titulo": "Regalos María",            // por defecto, "nombre"
+    "insignia": { "arriba": "Envío en", "grande": "24h", "abajo": "La Paz" } // sin insignia, el escudo muestra el logo
+  },
+  "vista": "filas",                       // "filas" (afiche, por defecto) o "grilla" (compacta)
+  "fotosSinFondo": true,                  // fotos PNG/WebP recortadas: el producto sobresale del cuadro
   "horario": "Lun a Sáb, 9:00 – 20:00",
   "direccion": "Sopocachi, La Paz",
   "entrega": ["Retiro en tienda", "Envío a domicilio"], // si una opción dice envío/domicilio/delivery, se pide la dirección
@@ -67,15 +76,25 @@ No hace falta tocar DNS ni Cloudflare: el subdominio funciona en cuanto se publi
     {
       "id": "taza-navidena",               // único, minúsculas y guiones
       "nombre": "Taza navideña",
+      "subtitulo": "Con el nombre que elijas", // opcional, línea sobre el nombre
       "precio": 45,                        // null = "Consultar"
+      "precioAntes": 55,                   // opcional, aparece tachado en la burbuja
+      "nota": "Precio de temporada",       // opcional, texto chico en la burbuja
       "foto": "img/taza.webp",
       "categoria": "Tazas",                // opcional, genera los filtros
-      "descripcion": "…",                  // opcional, se ve en el detalle
+      "descripcion": "…",                  // opcional
+      "detalles": { "Material": "Cerámica", "Capacidad": "350 ml" }, // opcional, fichas con etiqueta lima
       "disponible": false                  // opcional, muestra "Agotado"
     }
   ]
 }
 ```
+
+`colorPrimario` (formato anterior) se sigue aceptando como color primario.
+
+**Fotos:** para el efecto de afiche usa fotos del producto con el fondo quitado
+(PNG o WebP transparente) y `"fotosSinFondo": true`. Si las fotos tienen fondo,
+deja `fotosSinFondo` en `false`: la foto llena el cuadro redondeado.
 
 ## Publicar en Cloudflare (una sola vez)
 
