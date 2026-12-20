@@ -38,6 +38,7 @@ onMounted(() => document.getElementById(window.location.hash.slice(1))?.scrollIn
 const ejemplos = [
   { slug: 'reposteria', nombre: 'Repostería', imagen: 'reposteria', texto: 'Menú por categorías y pedidos con fecha de entrega.' },
   { slug: 'regalos-maria', nombre: 'Regalos María', imagen: 'regalos', texto: 'Regalos personalizados, ofertas y productos por cotizar.' },
+  { slug: 'consultorio-dental', nombre: 'Consultorio dental', imagen: 'consultorio-dental', texto: 'Servicios con precio o por cotizar y solicitud de cita por WhatsApp.' },
 ]
 const preguntas = [
   ['¿Qué necesito para empezar?', 'Envíanos el nombre de tu negocio, tu número de WhatsApp y las fotos, nombres y precios de tus productos. Si tienes logo y colores de marca, también podemos incorporarlos.'],
