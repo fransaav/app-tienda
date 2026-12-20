@@ -187,7 +187,16 @@ Campos extra que aprovecha el tema `dulce` (todos opcionales):
 (PNG o WebP transparente) y `"fotosSinFondo": true`. Si las fotos tienen fondo,
 deja `fotosSinFondo` en `false`: la foto llena el cuadro redondeado.
 
-## Publicar en Cloudflare (una sola vez)
+## Publicación actual: Cloudflare Pages (tienda.saavedra.ia.bo)
+
+El proyecto `app-tienda` de Cloudflare Pages está conectado a este repositorio de GitHub:
+cada push a `main` compila y publica solo (otras ramas generan una vista previa).
+
+- Comando de build: `npm run build` · Carpeta de salida: `dist`
+- `functions/[[path]].js` hace que Pages use el mismo código de `worker/index.js`.
+- Dominio personalizado: `tienda.saavedra.ia.bo` (las tiendas se abren en `/c/<slug>/`).
+
+## Publicar en Cloudflare como Worker (alternativa)
 
 1. Agrega `tienda.ia.bo` como zona en Cloudflare y cambia los nameservers en NIC.bo.
 2. En DNS crea un registro `AAAA` con nombre `*`, valor `100::` y proxy activado (nube naranja).
