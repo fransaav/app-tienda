@@ -42,5 +42,25 @@ defineProps({ nombre: { type: String, required: true } })
     <template v-else-if="nombre === 'check'">
       <path d="M5 12.5l4.5 4.5L19 7.5" />
     </template>
+    <template v-else-if="nombre === 'flecha'">
+      <path d="M4 12h16m-7-7 7 7-7 7" />
+    </template>
+    <template v-else-if="nombre === 'enlace'">
+      <path d="M10 13.8a5 5 0 0 0 7.4.2l3-3a5 5 0 0 0-7.1-7l-1.6 1.6M14 10.2a5 5 0 0 0-7.4-.2l-3 3a5 5 0 0 0 7.1 7l1.6-1.6" />
+    </template>
+    <template v-else-if="nombre === 'porcentaje'">
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="m8.5 15.5 7-7" /><circle cx="9" cy="9" r=".8" /><circle cx="15" cy="15" r=".8" />
+    </template>
+    <template v-else-if="nombre === 'celular'">
+      <rect x="5.5" y="2" width="13" height="20" rx="3" />
+      <path d="M10.5 18.5h3M10 5h4" />
+    </template>
+    <template v-else-if="nombre === 'menu'">
+      <path d="M3 6h18M3 12h18M3 18h18" />
+    </template>
+    <template v-else-if="nombre === 'cerrar'">
+      <path d="m5 5 14 14M19 5 5 19" />
+    </template>
   </svg>
 </template>

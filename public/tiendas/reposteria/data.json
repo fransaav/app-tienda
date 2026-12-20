@@ -4,10 +4,11 @@
   "whatsapp": "59170000001",
   "moneda": "Bs",
   "logo": "img/logo.svg",
+  "imagenCompartir": "img/compartir.jpg",
   "tema": "dulce",
   "vista": "menu",
   "fotosSinFondo": true,
-  "colores": { "primario": "#d9577a", "secundario": "#4a2c22", "acento": "#f4cf6b" },
+  "colores": { "primario": "#b8365d", "secundario": "#4a2c22", "acento": "#f4cf6b" },
   "portada": {
     "etiqueta": "Hecho en casa, con amor",
     "imagen": "img/portada.svg",

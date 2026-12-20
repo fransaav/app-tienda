@@ -4,6 +4,7 @@
   "whatsapp": "59170000000",
   "moneda": "Bs",
   "logo": "img/logo.svg",
+  "imagenCompartir": "img/compartir.jpg",
   "colores": { "primario": "#14c47a", "secundario": "#0b8db3", "acento": "#b8f53c" },
   "portada": {
     "etiqueta": "Temporada navideña",

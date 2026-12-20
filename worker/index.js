@@ -8,7 +8,7 @@
 //
 // En local, `wrangler dev` también responde en http://regalos-maria.localhost:8787
 
-import { DOMINIO, RESERVADOS, SLUG_RE, subdominioDe } from '../src/lib/config.js'
+import { DOMINIO, esSlugValido, slugEnRuta, subdominioDe } from '../src/lib/config.js'
 
 export default {
   async fetch(request, env) {
@@ -21,17 +21,18 @@ export default {
     }
 
     if (sub) {
-      if (RESERVADOS.includes(sub) || !SLUG_RE.test(sub)) return noEncontrada(request, env)
+      // La pantalla 404 de Vue también necesita el JS y los estilos de la app.
+      if (url.pathname.startsWith('/assets/') || url.pathname === '/favicon.svg') return env.ASSETS.fetch(request)
+      if (!esSlugValido(sub)) return noEncontrada(request, env)
       return servirTienda(request, env, sub, url)
     }
 
     // Dominio raíz
-    const m = url.pathname.match(/^\/c\/([^/]+)(\/.*)?$/)
-    if (m) {
-      const slug = m[1]
-      if (!SLUG_RE.test(slug) || RESERVADOS.includes(slug)) return noEncontrada(request, env)
-      if (!m[2]) return Response.redirect(`${url.origin}/c/${slug}/${url.search}`, 301)
-      if (tieneExtension(m[2])) return env.ASSETS.fetch(request)
+    const slug = slugEnRuta(url.pathname)
+    if (slug !== null) {
+      if (!esSlugValido(slug)) return noEncontrada(request, env)
+      if (url.pathname === `/c/${slug}`) return Response.redirect(`${url.origin}/c/${slug}/${url.search}`, 301)
+      if (tieneExtension(url.pathname)) return env.ASSETS.fetch(request)
       return paginaTienda(request, env, slug, url, `${url.origin}/tiendas/${slug}`)
     }
 

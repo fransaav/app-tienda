@@ -1,22 +1,18 @@
 import { reactive } from 'vue'
-import { DOMINIO, esSlugValido, subdominioDe } from './config.js'
+import { DOMINIO, esSlugValido, slugEnRuta, subdominioDe } from './config.js'
 
 // Decide qué tienda mostrar a partir de la URL.
 //   regalos-maria.tienda.ia.bo/...   → modo "subdominio" (datos en /data.json, /img/*)
 //   tienda.ia.bo/c/regalos-maria/... → modo "ruta"       (datos en /tiendas/<slug>/...)
 //   tienda.ia.bo                     → sin tienda: landing
 export function resolverTienda(loc = window.location) {
-  const sub = subdominioDe(loc.hostname, import.meta.env.VITE_DOMINIO || DOMINIO)
-  if (sub && esSlugValido(sub)) {
-    return { slug: sub, modo: 'subdominio', base: '/', archivos: '' }
-  }
-  if (sub && sub !== 'www') return { slug: null, invalido: true, base: '/' }
-
-  const m = loc.pathname.match(/^\/c\/([^/]+)/)
-  if (m && esSlugValido(m[1])) {
-    return { slug: m[1], modo: 'ruta', base: `/c/${m[1]}/`, archivos: `/tiendas/${m[1]}` }
-  }
-  return { slug: null, base: '/' }
+  const sub = subdominioDe(loc.hostname, import.meta.env?.VITE_DOMINIO || DOMINIO)
+  const porSubdominio = sub && sub !== 'www'
+  const slug = porSubdominio ? sub : slugEnRuta(loc.pathname)
+  if (slug === null) return { slug: null, base: '/' }
+  if (!esSlugValido(slug)) return { slug: null, invalido: true, base: '/' }
+  if (porSubdominio) return { slug, modo: 'subdominio', base: '/', archivos: '' }
+  return { slug, modo: 'ruta', base: `/c/${slug}/`, archivos: `/tiendas/${slug}` }
 }
 
 export const ubicacion = resolverTienda()

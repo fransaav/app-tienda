@@ -14,6 +14,7 @@ con un mensaje ya redactado. No hay pagos, base de datos ni API de WhatsApp.
 npm install
 npm run dev        # Vite en http://localhost:5173
 npm run validar    # revisa todos los data.json e imágenes
+npm test           # pruebas de carrito, WhatsApp, entrega, rutas y validación
 npm run preview    # build + Worker real en http://localhost:8787
 npm run deploy     # build + publicar en Cloudflare
 ```
@@ -27,7 +28,7 @@ npm run deploy     # build + publicar en Cloudflare
 | `<slug>.tienda.ia.bo/` | Catálogo (filtro: `?cat=Tazas`) |
 | `<slug>.tienda.ia.bo/carrito` | Pedido y botón "Pedir por WhatsApp" |
 | `<slug>.tienda.ia.bo/p/<id>` | Detalle de un producto |
-| `<slug>.tienda.ia.bo/qr` | QR del catálogo para descargar (no está enlazado en la tienda) |
+| `<slug>.tienda.ia.bo/qr` | QR del catálogo para descargar desde el pie de la tienda |
 | `tienda.ia.bo/c/<slug>/...` | La misma tienda por ruta (para pruebas o sin subdominio) |
 
 En local:
@@ -74,10 +75,10 @@ No hace falta tocar DNS ni Cloudflare: el subdominio funciona en cuanto se publi
   "direccion": "Sopocachi, La Paz",
   "mapa": "https://maps.app.goo.gl/…",    // opcional; sin esto, el pie busca la dirección en Google Maps
   "redes": { "instagram": "usuario", "facebook": "pagina", "tiktok": "usuario" }, // opcional, en el pie de página
-  "entrega": ["Retiro en tienda", "Envío a domicilio"], // si una opción dice envío/domicilio/delivery, se pide la dirección
+  "entrega": ["Retiro en tienda", "Envío a domicilio"], // envío, domicilio o delivery requieren dirección o zona
   "productos": [
     {
-      "id": "taza-navidena",               // único, minúsculas y guiones
+      "id": "taza-navidena",               // texto único, minúsculas, números y guiones. Usa "123" en vez de 123
       "nombre": "Taza navideña",
       "subtitulo": "Con el nombre que elijas", // opcional, línea sobre el nombre
       "precio": 45,                        // null = "Consultar"
@@ -87,13 +88,18 @@ No hace falta tocar DNS ni Cloudflare: el subdominio funciona en cuanto se publi
       "categoria": "Tazas",                // opcional, genera los filtros
       "descripcion": "…",                  // opcional
       "detalles": { "Material": "Cerámica", "Capacidad": "350 ml" }, // opcional, fichas con etiqueta lima
-      "disponible": false                  // opcional, muestra "Agotado"
+      "disponible": false                  // opcional, booleano sin comillas. false indica "Agotado"
     }
   ]
 }
 ```
 
 `colorPrimario` (formato anterior) se sigue aceptando como color primario.
+
+Con `precio: null` el importe queda por cotizar. Un pedido mixto muestra un subtotal
+que solo suma los precios conocidos. Con `precio: 0` el producto es gratuito.
+Las demos incluyen una portada JPG de 1200 × 630 para compartir por WhatsApp.
+Al copiar una tienda, sustituye también el archivo indicado en `imagenCompartir`.
 
 ### Temas
 
@@ -143,16 +149,18 @@ El certificado SSL gratuito de Cloudflare cubre `tienda.ia.bo` y `*.tienda.ia.bo
 
 ## Configuración opcional
 
-`.env` en la raíz:
+Para recibir consultas comerciales, define `VITE_CONTACTO` en `.env.local` en la raíz
+o en el entorno de compilación. Usa el número de WhatsApp internacional con código de país.
+El número quedará visible en los enlaces públicos de la portada cuando vuelvas a compilar.
 
 ```
-VITE_CONTACTO=5917xxxxxxx   # tu WhatsApp para el botón "Quiero el mío" de la landing
+VITE_CONTACTO=5917xxxxxxx
 ```
+
+Si no se configura un número válido, la portada ofrece explorar las demos.
+Cada tienda sigue usando el WhatsApp de su propio `data.json`.
 
 ## Pendientes conocidos
 
-- La demo usa imágenes SVG con emoji. WhatsApp no muestra SVG en la vista previa,
-  así que para clientes reales usa WebP/JPG y define `imagenCompartir`.
-- La landing no tiene imagen de vista previa propia (`og:image` vacío en `index.html`).
 - Para que cada negocio edite sus productos sin ti, el siguiente paso es leer los datos
   desde una Google Sheet publicada (v2).

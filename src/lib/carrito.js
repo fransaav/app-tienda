@@ -1,5 +1,5 @@
 import { reactive, computed, watch } from 'vue'
-import { estado, ubicacion } from './tienda.js'
+import { estado, precio, ubicacion } from './tienda.js'
 
 const CLAVE = `carrito:${ubicacion.slug}`
 
@@ -11,7 +11,7 @@ function leer() {
   }
 }
 
-const guardado = leer()
+const guardado = ubicacion.slug ? leer() : {}
 
 // items: { [idProducto]: cantidad }
 export const carrito = reactive({
@@ -23,7 +23,10 @@ if (ubicacion.slug) {
   watch(carrito, () => localStorage.setItem(CLAVE, JSON.stringify(carrito)), { deep: true })
 }
 
-export const cantidad = (id) => carrito.items[id] || 0
+export function cantidad(id) {
+  const unidades = carrito.items[id]
+  return Number.isInteger(unidades) ? unidades : 0
+}
 
 export function cambiar(id, delta) {
   const n = Math.max(0, Math.min(99, cantidad(id) + delta))
@@ -46,8 +49,14 @@ export const lineas = computed(() => {
 
 export const totalUnidades = computed(() => lineas.value.reduce((s, l) => s + l.cant, 0))
 
-export const total = computed(() =>
-  lineas.value.reduce((s, l) => s + (l.producto.precio ?? 0) * l.cant, 0),
-)
-
-export const hayPreciosAConsultar = computed(() => lineas.value.some((l) => l.producto.precio == null))
+// La barra, el carrito y WhatsApp distinguen un precio pendiente de uno gratuito.
+export const resumen = computed(() => {
+  const cotizadas = lineas.value.filter(({ producto }) => producto.precio != null)
+  const suma = cotizadas.reduce((s, { producto, cant }) => s + producto.precio * cant, 0)
+  const parcial = cotizadas.length > 0 && cotizadas.length < lineas.value.length
+  return {
+    etiqueta: parcial ? 'Subtotal' : 'Total',
+    importe: cotizadas.length ? precio(suma, estado.tienda.moneda) : 'Por cotizar',
+    parcial,
+  }
+})

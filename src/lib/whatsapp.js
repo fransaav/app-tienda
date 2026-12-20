@@ -1,7 +1,7 @@
 import { precio } from './tienda.js'
 
 // Arma el texto del pedido. Se mantiene simple para que se lea bien en WhatsApp.
-export function mensajePedido({ tienda, lineas, total, cliente, hayPreciosAConsultar }) {
+export function mensajePedido({ tienda, lineas, resumen, cliente }) {
   const m = tienda.moneda
   const partes = [`Hola ${tienda.nombre} 👋, quiero hacer este pedido:`, '']
 
@@ -10,7 +10,8 @@ export function mensajePedido({ tienda, lineas, total, cliente, hayPreciosAConsu
     partes.push(`• ${cant} × ${producto.nombre} — ${sub}`)
   }
 
-  partes.push('', `*Total: ${precio(total, m)}*${hayPreciosAConsultar ? ' (más productos a consultar)' : ''}`)
+  partes.push('', `*${resumen.etiqueta}: ${resumen.importe}*`)
+  if (resumen.parcial) partes.push('Falta sumar los productos por cotizar.')
   if (cliente.nombre) partes.push(`Nombre: ${cliente.nombre}`)
   if (cliente.entrega) partes.push(`Entrega: ${cliente.entrega}`)
   if (cliente.fecha) partes.push(`Para el: ${fechaLegible(cliente.fecha)}`)

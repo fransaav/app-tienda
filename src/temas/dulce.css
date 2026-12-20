@@ -2,13 +2,14 @@
    Crema y cacao con frambuesa y mantequilla, tipografía serif, fotos en arco y festón de encaje.
    Se activa con "tema": "dulce" en data.json; los colores se ajustan con "colores". */
 html[data-tema='dulce'] {
-  --color: #d9577a;          /* frambuesa: botones y precios */
+  --color: #b8365d;          /* frambuesa: botones y precios */
   --color2: #4a2c22;         /* cacao: títulos y textos fuertes */
   --acento: #f4cf6b;         /* mantequilla: sellos y total */
   --degradado: linear-gradient(var(--color), var(--color));
+  --degradado-texto: var(--degradado);
   --tinta: var(--color2);
   --texto: #5e4037;
-  --suave: #9a7b70;
+  --suave: #805f55;
   --fondo: #fdf8f2;
   --borde: #efe1d6;
   --durazno: #f9e3d6;
@@ -143,12 +144,18 @@ html[data-tema='dulce'] {
 .d-cinta.gris { background: #8d817c; }
 .d-tarjeta.agotado .d-foto img { filter: grayscale(1); opacity: .55; }
 
-.d-info { display: flex; flex-direction: column; gap: 4px; height: 100%; min-width: 0; }
+.d-info { container-type: inline-size; display: flex; flex-direction: column; gap: 4px; height: 100%; min-width: 0; }
 .d-linea-precio { display: flex; align-items: baseline; gap: 6px; }
-.d-linea-precio h3 { font-family: var(--titulos); font-weight: 600; font-size: 1.1rem; line-height: 1.15; color: var(--color2); }
+.d-linea-precio h3 { font-family: var(--titulos); font-weight: 600; font-size: 1.1rem; line-height: 1.15; color: var(--color2); overflow-wrap: anywhere; }
 .d-puntos { flex: 1; min-width: 10px; border-bottom: 2px dotted rgba(74, 44, 34, .3); transform: translateY(-4px); }
 .d-precio { font-family: var(--titulos); font-weight: 700; color: var(--color); white-space: nowrap; font-size: 1.05rem; }
 .d-precio s { color: var(--suave); font-weight: 600; font-size: .8rem; margin-right: 2px; }
+/* El ancho útil depende de la foto y de las columnas de la grilla. */
+@container (max-width: 15rem) {
+  .d-linea-precio { flex-direction: column; gap: 3px; }
+  .d-puntos { display: none; }
+  .d-precio { white-space: normal; overflow-wrap: anywhere; }
+}
 .d-sub { font-family: var(--titulos); font-style: italic; font-weight: 600; color: var(--color); font-size: .85rem; }
 .d-desc {
   color: var(--texto); font-size: .82rem; line-height: 1.5;

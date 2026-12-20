@@ -1,21 +1,24 @@
 // Revisa todas las tiendas de public/tiendas/ antes de publicar.
-// Uso: npm run validar
-import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs'
+// Uso: npm run validar [directorio-de-tiendas]
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { SLUG_RE, RESERVADOS } from '../src/lib/config.js'
 
-const RAIZ = join(import.meta.dirname, '..', 'public', 'tiendas')
+const RAIZ = process.argv[2] || join(import.meta.dirname, '..', 'public', 'tiendas')
 const MAX_IMG_KB = 400
 let errores = 0
 let avisos = 0
 
 const error = (slug, msg) => (errores++, console.error(`  ✗ [${slug}] ${msg}`))
 const aviso = (slug, msg) => (avisos++, console.warn(`  ! [${slug}] ${msg}`))
+const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
+const esTexto = (v) => typeof v === 'string' && v.trim().length > 0
 
 const slugs = readdirSync(RAIZ).filter((d) => statSync(join(RAIZ, d)).isDirectory())
 console.log(`Validando ${slugs.length} tienda(s)…`)
 
 for (const slug of slugs) {
+  const erroresAntes = errores
   const dir = join(RAIZ, slug)
   if (!SLUG_RE.test(slug)) error(slug, 'nombre de carpeta inválido: usa minúsculas, números y guiones')
   if (RESERVADOS.includes(slug)) error(slug, 'el nombre está reservado')
@@ -27,16 +30,22 @@ for (const slug of slugs) {
     error(slug, `data.json no existe o no es JSON válido (${e.message})`)
     continue
   }
+  if (!esObjeto(t)) {
+    error(slug, 'data.json debe contener un objeto')
+    continue
+  }
 
   const revisarArchivo = (ruta, que) => {
-    if (!ruta) return
+    if (ruta == null) return
+    if (!esTexto(ruta) || ruta.includes('\0')) return error(slug, `${que}: se esperaba una ruta de imagen`)
     const p = join(dir, ruta)
-    if (!existsSync(p)) return error(slug, `${que}: no existe ${ruta}`)
-    const kb = statSync(p).size / 1024
+    const archivo = statSync(p, { throwIfNoEntry: false })
+    if (!archivo?.isFile()) return error(slug, `${que}: no existe el archivo ${ruta}`)
+    const kb = archivo.size / 1024
     if (kb > MAX_IMG_KB) aviso(slug, `${que}: ${ruta} pesa ${kb.toFixed(0)} KB (ideal < ${MAX_IMG_KB} KB, usa WebP ~800px)`)
   }
 
-  if (!t.nombre) error(slug, 'falta "nombre"')
+  if (!esTexto(t.nombre)) error(slug, '"nombre" debe ser un texto no vacío')
   if (!/^\d{10,15}$/.test(String(t.whatsapp || ''))) {
     error(slug, '"whatsapp" debe ser el número internacional solo con dígitos, ej. 59171234567')
   }
@@ -59,10 +68,21 @@ for (const slug of slugs) {
     else if (typeof v !== 'string' || !v.trim()) error(slug, `"redes.${red}" debe ser el usuario o la URL`)
   }
   if (t.mapa && !/^https?:\/\//.test(t.mapa)) error(slug, '"mapa" debe ser una URL (ej. enlace de Google Maps)')
-  if (t.entrega && !Array.isArray(t.entrega)) error(slug, '"entrega" debe ser una lista')
+  if (Array.isArray(t.entrega)) {
+    const opciones = new Set()
+    t.entrega.forEach((opcion, i) => {
+      if (!esTexto(opcion)) return error(slug, `"entrega" #${i + 1} debe ser un texto no vacío`)
+      const clave = opcion.trim().toLowerCase()
+      if (opciones.has(clave)) error(slug, `opción de "entrega" repetida: ${opcion}`)
+      opciones.add(clave)
+    })
+  } else if (t.entrega !== undefined) {
+    error(slug, '"entrega" debe ser una lista')
+  }
   revisarArchivo(t.logo, 'logo')
   revisarArchivo(t.imagenCompartir, 'imagenCompartir')
-  if (!t.imagenCompartir && t.logo?.endsWith('.svg')) {
+  const imagenCompartir = t.imagenCompartir || t.logo
+  if (esTexto(imagenCompartir) && /\.svg$/i.test(imagenCompartir)) {
     aviso(slug, 'WhatsApp no muestra SVG en la vista previa: agrega "imagenCompartir" en JPG/PNG/WebP')
   }
 
@@ -73,25 +93,31 @@ for (const slug of slugs) {
 
   const ids = new Set()
   t.productos.forEach((p, i) => {
-    const ref = `producto #${i + 1}${p.nombre ? ` (${p.nombre})` : ''}`
-    if (!p.id || !SLUG_RE.test(p.id)) error(slug, `${ref}: "id" inválido (minúsculas, números y guiones)`)
-    else if (ids.has(p.id)) error(slug, `${ref}: "id" repetido: ${p.id}`)
-    ids.add(p.id)
-    if (!p.nombre) error(slug, `${ref}: falta "nombre"`)
-    if (p.precio !== null && !(typeof p.precio === 'number' && p.precio >= 0)) {
+    if (!esObjeto(p)) return error(slug, `producto #${i + 1}: debe ser un objeto`)
+    const ref = `producto #${i + 1}${esTexto(p.nombre) ? ` (${p.nombre})` : ''}`
+    if (typeof p.id !== 'string' || !SLUG_RE.test(p.id)) {
+      error(slug, `${ref}: "id" debe ser texto con minúsculas, números y guiones, ej. "taza-1" o "123"`)
+    } else if (ids.has(p.id)) error(slug, `${ref}: "id" repetido: ${p.id}`)
+    else ids.add(p.id)
+    if (!esTexto(p.nombre)) error(slug, `${ref}: "nombre" debe ser un texto no vacío`)
+    if (p.disponible !== undefined && typeof p.disponible !== 'boolean') {
+      error(slug, `${ref}: "disponible" debe ser true o false sin comillas`)
+    }
+    if (p.categoria != null && !esTexto(p.categoria)) error(slug, `${ref}: "categoria" debe ser un texto no vacío`)
+    if (p.precio !== null && !(Number.isFinite(p.precio) && p.precio >= 0)) {
       error(slug, `${ref}: "precio" debe ser un número (o null para "Consultar")`)
     }
-    if (p.precioAntes != null && !(typeof p.precioAntes === 'number' && p.precioAntes > (p.precio ?? 0))) {
+    if (p.precioAntes != null && !(Number.isFinite(p.precioAntes) && p.precioAntes > (p.precio ?? 0))) {
       error(slug, `${ref}: "precioAntes" debe ser un número mayor que "precio"`)
     }
-    if (p.detalles != null && (typeof p.detalles !== 'object' || Array.isArray(p.detalles))) {
+    if (p.detalles != null && !esObjeto(p.detalles)) {
       error(slug, `${ref}: "detalles" debe ser un objeto, ej. { "Material": "Cerámica" }`)
     }
-    if (!p.foto) error(slug, `${ref}: falta "foto"`)
-    else revisarArchivo(p.foto, ref)
+    if (p.foto == null) error(slug, `${ref}: falta "foto"`)
+    else revisarArchivo(p.foto, `${ref}: "foto"`)
   })
 
-  console.log(`  ✓ ${slug}: ${t.productos.length} productos`)
+  if (errores === erroresAntes) console.log(`  ✓ ${slug}: ${t.productos.length} productos`)
 }
 
 console.log(errores ? `\n${errores} error(es), ${avisos} aviso(s).` : `\nTodo bien (${avisos} aviso(s)).`)

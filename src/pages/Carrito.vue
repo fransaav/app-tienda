@@ -1,35 +1,44 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { estado, archivo, precio } from '../lib/tienda.js'
-import { carrito, lineas, total, hayPreciosAConsultar, vaciar } from '../lib/carrito.js'
+import { carrito, lineas, resumen, vaciar } from '../lib/carrito.js'
+import { prepararEntrega } from '../lib/entrega.js'
 import { mensajePedido, enlaceWhatsApp } from '../lib/whatsapp.js'
 import Cantidad from '../components/Cantidad.vue'
 
 const t = computed(() => estado.tienda)
-const opcionesEntrega = computed(() => t.value.entrega || [])
-const pideDireccion = computed(() => /env[ií]o|domicilio|delivery/i.test(carrito.cliente.entrega))
+const hoy = ref(new Date())
+const entrega = computed(() => prepararEntrega(t.value, carrito.cliente, hoy.value))
+const pista = computed(() => carrito.cliente.nombre.trim() ? entrega.value.pista : 'Escribe tu nombre para continuar.')
+const listo = computed(() => lineas.value.length > 0 && !pista.value)
 
-// Fecha de entrega (para pedidos por encargo): "pedirFecha": true, "anticipacionDias": 1
-const pideFecha = computed(() => !!t.value.pedirFecha)
-const fechaMinima = computed(() => {
-  const d = new Date()
-  d.setDate(d.getDate() + (Number(t.value.anticipacionDias) || 0))
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-})
-const faltaFecha = computed(
-  () => pideFecha.value && (!carrito.cliente.fecha || carrito.cliente.fecha < fechaMinima.value),
-)
+// Una pestaña suspendida puede despertar después de la medianoche sin ejecutar el temporizador.
+let temporizador
+function actualizarDia() {
+  clearTimeout(temporizador)
+  hoy.value = new Date()
+  const medianoche = new Date(hoy.value)
+  medianoche.setHours(24, 0, 0, 0)
+  temporizador = setTimeout(actualizarDia, medianoche - hoy.value)
+}
 
-const faltaEntrega = computed(() => opcionesEntrega.value.length > 0 && !carrito.cliente.entrega)
-const listo = computed(
-  () => lineas.value.length > 0 && carrito.cliente.nombre.trim() && !faltaEntrega.value && !faltaFecha.value,
-)
-const pista = computed(() => {
-  if (!carrito.cliente.nombre.trim()) return 'Escribe tu nombre para continuar.'
-  if (faltaEntrega.value) return 'Elige cómo quieres recibir tu pedido.'
-  if (faltaFecha.value) return 'Elige la fecha de entrega.'
-  return ''
-})
+if (t.value.pedirFecha) {
+  onMounted(() => {
+    actualizarDia()
+    document.addEventListener('visibilitychange', actualizarDia)
+    window.addEventListener('focus', actualizarDia)
+  })
+  onUnmounted(() => {
+    clearTimeout(temporizador)
+    document.removeEventListener('visibilitychange', actualizarDia)
+    window.removeEventListener('focus', actualizarDia)
+  })
+}
+
+function verificarPedido(evento) {
+  if (t.value.pedirFecha) actualizarDia()
+  if (!listo.value) evento.preventDefault()
+}
 
 const enlace = computed(() =>
   enlaceWhatsApp(
@@ -37,13 +46,8 @@ const enlace = computed(() =>
     mensajePedido({
       tienda: t.value,
       lineas: lineas.value,
-      total: total.value,
-      hayPreciosAConsultar: hayPreciosAConsultar.value,
-      cliente: {
-        ...carrito.cliente,
-        direccion: pideDireccion.value ? carrito.cliente.direccion : '',
-        fecha: pideFecha.value ? carrito.cliente.fecha : '',
-      },
+      resumen: resumen.value,
+      cliente: entrega.value.cliente,
     }),
   ),
 )
@@ -64,7 +68,7 @@ const enlace = computed(() =>
           <img :src="archivo(producto.foto)" alt="" />
           <div class="linea-info">
             <strong>{{ producto.nombre }}</strong>
-            <small>{{ precio(producto.precio, t.moneda) }} c/u</small>
+            <small>{{ producto.precio == null ? 'Por cotizar' : precio(producto.precio, t.moneda) + ' c/u' }}</small>
           </div>
           <Cantidad :id="producto.id" />
           <span class="linea-sub">
@@ -74,10 +78,10 @@ const enlace = computed(() =>
       </ul>
 
       <p class="total">
-        Total <strong>{{ precio(total, t.moneda) }}</strong>
+        {{ resumen.etiqueta }} <strong>{{ resumen.importe }}</strong>
       </p>
-      <p v-if="hayPreciosAConsultar" class="nota-chica">
-        Algunos productos tienen precio a consultar; el negocio te confirmará el total.
+      <p v-if="resumen.parcial" class="nota-chica">
+        Falta sumar los productos por cotizar. El negocio te confirmará el total.
       </p>
 
       <form class="datos" @submit.prevent>
@@ -86,22 +90,22 @@ const enlace = computed(() =>
           <input v-model="carrito.cliente.nombre" autocomplete="name" placeholder="Ej. Ana Pérez" required />
         </label>
 
-        <fieldset v-if="opcionesEntrega.length">
+        <fieldset v-if="entrega.opciones.length">
           <legend>Entrega</legend>
-          <label v-for="op in opcionesEntrega" :key="op" class="opcion">
-            <input v-model="carrito.cliente.entrega" type="radio" name="entrega" :value="op" />
+          <label v-for="op in entrega.opciones" :key="op" class="opcion">
+            <input v-model="carrito.cliente.entrega" type="radio" name="entrega" :value="op" required />
             {{ op }}
           </label>
         </fieldset>
 
-        <label v-if="pideDireccion">
+        <label v-if="entrega.pideDireccion">
           Dirección o zona
-          <input v-model="carrito.cliente.direccion" autocomplete="street-address" placeholder="Ej. Calle 21 de Calacoto" />
+          <input v-model="carrito.cliente.direccion" autocomplete="street-address" placeholder="Ej. Calle 21 de Calacoto" required />
         </label>
 
-        <label v-if="pideFecha">
+        <label v-if="t.pedirFecha">
           Fecha de entrega
-          <input v-model="carrito.cliente.fecha" type="date" :min="fechaMinima" required />
+          <input v-model="carrito.cliente.fecha" type="date" :min="entrega.fechaMinima" required />
           <small v-if="t.anticipacionDias" class="nota-chica">
             Pedidos con al menos {{ t.anticipacionDias }} día{{ t.anticipacionDias > 1 ? 's' : '' }} de anticipación.
           </small>
@@ -120,6 +124,8 @@ const enlace = computed(() =>
         class="btn btn-whatsapp"
         :class="{ deshabilitado: !listo }"
         :aria-disabled="!listo"
+        @click="verificarPedido"
+        @auxclick="verificarPedido"
       >
         Pedir por WhatsApp
       </a>
