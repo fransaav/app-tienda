@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import '@fontsource/poppins/latin-700.css'
 import { enlaceWhatsApp } from '../lib/whatsapp.js'
 import { contactoComercial } from '../lib/consultaComercial.js'
@@ -32,8 +32,31 @@ function cerrarMenu() {
   botonMenu.value?.focus()
 }
 
-// El contenido de esta ruta se monta después de cargar el componente.
-onMounted(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView())
+// Al bajar: la cabecera se compacta y, pasada la presentación, aparece el botón
+// flotante de WhatsApp (se oculta al llegar al cierre, que ya tiene el suyo).
+const compacta = ref(false)
+const flotante = ref(false)
+const presentacion = ref(null)
+const pie = ref(null)
+function medir() {
+  const y = window.scrollY
+  if (y > 40) compacta.value = true
+  else if (y < 8) compacta.value = false
+  const finPortada = presentacion.value?.getBoundingClientRect().bottom ?? 1
+  const inicioPie = pie.value?.getBoundingClientRect().top ?? Infinity
+  flotante.value = finPortada < 0 && inicioPie > window.innerHeight - 40
+}
+onMounted(() => {
+  // El contenido de esta ruta se monta después de cargar el componente.
+  document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
+  window.addEventListener('scroll', medir, { passive: true })
+  window.addEventListener('resize', medir)
+  medir()
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', medir)
+  window.removeEventListener('resize', medir)
+})
 
 const ejemplos = [
   { slug: 'reposteria', nombre: 'Repostería', imagen: 'reposteria', texto: 'Menú por categorías y pedidos con fecha de entrega.' },
@@ -55,7 +78,7 @@ const importe = computed(() => unidades.value * 180)
 
 <template>
   <div id="inicio" class="landing">
-    <header @keydown.esc="cerrarMenu" @focusout="!$event.currentTarget.contains($event.relatedTarget) && (menuAbierto = false)">
+    <header :class="{ compacta }" @keydown.esc="cerrarMenu" @focusout="!$event.currentTarget.contains($event.relatedTarget) && (menuAbierto = false)">
       <div class="ancho cabecera-venta">
         <a href="#inicio" class="marca" @click="menuAbierto = false">
           <img src="/portada/bolsa.svg" width="40" height="42" alt="" />
@@ -78,7 +101,7 @@ const importe = computed(() => unidades.value * 180)
     </header>
 
     <main @click="menuAbierto = false">
-      <section class="ancho presentacion" aria-labelledby="promesa">
+      <section ref="presentacion" class="ancho presentacion" aria-labelledby="promesa">
         <div class="propuesta">
           <p class="origen"><span class="bandera" aria-hidden="true"></span> Para negocios en Bolivia</p>
           <h1 id="promesa">
@@ -196,7 +219,7 @@ const importe = computed(() => unidades.value * 180)
       </section>
     </main>
 
-    <footer>
+    <footer ref="pie">
       <div class="ancho">
         <div class="cierre">
           <h2>{{ enlace ? '¿Armamos tu catálogo?' : 'Prueba un catálogo' }}</h2>
@@ -211,6 +234,11 @@ const importe = computed(() => unidades.value * 180)
         </div>
       </div>
     </footer>
+
+    <a v-if="enlace" class="flotante" :class="{ visible: flotante }" :href="enlace" @click="abrirConsulta"
+      target="_blank" rel="noopener" :tabindex="flotante ? null : -1" :aria-hidden="flotante ? null : 'true'">
+      <Icono nombre="whatsapp" /> Quiero mi catálogo
+    </a>
 
     <ConsultaComercial v-if="contacto" ref="consulta" :contacto="contacto" />
   </div>

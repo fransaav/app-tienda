@@ -39,9 +39,22 @@ button { padding: 0; background: none; border: 0; cursor: pointer; }
 .clara { background: #c6f598; color: var(--oscuro); }
 
 /* Navegación */
-header { position: relative; z-index: 3; border-bottom: 1px solid #122b2318; }
-.cabecera-venta { min-height: 88px; display: flex; align-items: center; justify-content: space-between; }
-.marca { display: flex; align-items: center; gap: 9px; color: inherit; font-size: 1.62rem; font-weight: 700; letter-spacing: -.06em; text-transform: none; white-space: nowrap; }
+header {
+  position: sticky; top: 0; z-index: 5;
+  background: color-mix(in srgb, var(--papel) 92%, transparent); backdrop-filter: blur(10px);
+  border-bottom: 1px solid #122b2318;
+  transition: box-shadow .25s;
+}
+header.compacta { box-shadow: 0 6px 22px -8px #0c2a2124; }
+.cabecera-venta { min-height: 88px; display: flex; align-items: center; justify-content: space-between; transition: min-height .25s; }
+header.compacta .cabecera-venta { min-height: 64px; }
+.marca img { transition: width .25s, height .25s; }
+@media (min-width: 921px) {
+  header.compacta .marca { font-size: 1.36rem; }
+  header.compacta .marca img { width: 32px; height: 34px; }
+}
+[id] { scroll-margin-top: 72px; }
+.marca { transition: font-size .25s; display: flex; align-items: center; gap: 9px; color: inherit; font-size: 1.62rem; font-weight: 700; letter-spacing: -.06em; text-transform: none; white-space: nowrap; }
 .marca span span { color: var(--verde); }
 nav { display: flex; align-items: center; gap: clamp(22px, 3vw, 46px); }
 nav a { font-size: .93rem; font-weight: 500; padding-block: 12px; }
@@ -149,7 +162,11 @@ ol li::before {
 /* Ejemplos y preguntas */
 .ejemplos { background: #f4f3eb; }
 .muestras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin-top: 42px; }
-@media (max-width: 1050px) { .muestras { grid-template-columns: 1fr 1fr; gap: 26px; } }
+@media (max-width: 1050px) {
+  .muestras { gap: 22px; }
+  .muestras h3 { font-size: 1.25rem; }
+  .muestras .icono { width: 23px; height: 23px; }
+}
 .foto { overflow: hidden; border-radius: 24px; }
 .foto img { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; transition: transform .45s; }
 .muestras h3 { font-size: 1.5rem; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; }
@@ -224,7 +241,15 @@ footer { background: var(--oscuro); color: white; }
   .escena { margin-left: 3%; }
   .aviso-pedido { left: -4%; bottom: -24px; }
   .retrato { border-radius: 24px 29% 24px 24px; }
-  .muestras { grid-template-columns: 1fr; margin-top: 28px; }
+  /* Carrusel horizontal: se asoma la tarjeta siguiente y llega al borde de la pantalla. */
+  .muestras {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 16px; margin-top: 28px;
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+    --borde-pantalla: calc((100vw - min(89vw, 560px)) / 2);
+    margin-inline: calc(-1 * var(--borde-pantalla)); padding-inline: var(--borde-pantalla); scroll-padding-inline: var(--borde-pantalla);
+  }
+  .muestras::-webkit-scrollbar { display: none; }
+  .muestras a { scroll-snap-align: start; }
   .muestras h3 { margin-top: 14px; font-size: 1.25rem; }
   .preguntas, .proceso { gap: 28px; }
   .cierre { padding-block: 50px; }
@@ -272,6 +297,22 @@ footer { background: var(--oscuro); color: white; }
   .producto { flex-wrap: wrap; }
   .contador { margin-inline: auto; }
 }
+/* Botón flotante de WhatsApp (solo en pantallas angostas) */
+.flotante { display: none; }
+@media (max-width: 795px) {
+  .flotante {
+    position: fixed; z-index: 6; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom));
+    display: inline-flex; align-items: center; gap: 9px; white-space: nowrap;
+    padding: 14px 24px; border-radius: 40px; background: var(--verde); color: white;
+    font-weight: 600; font-size: .95rem; letter-spacing: -.02em;
+    box-shadow: 0 12px 30px -8px #053d2580, 0 2px 6px #0533201f;
+    transform: translate(-50%, 140%); opacity: 0; pointer-events: none;
+    transition: transform .3s ease, opacity .3s ease;
+  }
+  .flotante .icono { width: 23px; height: 23px; }
+  .flotante.visible { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .accion, .foto img { transition: none; }
+  .accion, .foto img, header, .cabecera-venta, .marca, .marca img, .flotante { transition: none; }
 }
