@@ -1,10 +1,10 @@
 // Worker de Cloudflare: un solo despliegue atiende todos los catálogos.
 //
-//   tienda.ia.bo                      → landing (archivos estáticos tal cual)
-//   www.tienda.ia.bo                  → redirige a tienda.ia.bo
-//   regalos-maria.tienda.ia.bo/       → index.html con los meta tags de Regalos María
-//   regalos-maria.tienda.ia.bo/data.json, /img/* → /tiendas/regalos-maria/...
-//   tienda.ia.bo/c/regalos-maria/     → misma tienda por ruta (pruebas, o sin subdominio)
+//   tienda.saavedra.ia.bo                      → landing (archivos estáticos tal cual)
+//   www.tienda.saavedra.ia.bo                  → redirige a tienda.saavedra.ia.bo
+//   regalos-maria.tienda.saavedra.ia.bo/       → index.html con los meta tags de Regalos María
+//   regalos-maria.tienda.saavedra.ia.bo/data.json, /img/* → /tiendas/regalos-maria/...
+//   tienda.saavedra.ia.bo/c/regalos-maria/     → misma tienda por ruta (pruebas, o sin subdominio)
 //
 // En local, `wrangler dev` también responde en http://regalos-maria.localhost:8787
 

@@ -82,7 +82,7 @@ const importe = computed(() => unidades.value * 180)
       <div class="ancho cabecera-venta">
         <a href="#inicio" class="marca" @click="menuAbierto = false">
           <img src="/portada/bolsa.svg" width="40" height="42" alt="" />
-          <span>tienda<span>.ia.bo</span></span>
+          <span>tienda<span>.saavedra.ia.bo</span></span>
         </a>
         <button ref="botonMenu" type="button" class="menu-movil" aria-controls="navegacion"
           :aria-expanded="menuAbierto" :aria-label="menuAbierto ? 'Cerrar menú' : 'Abrir menú'"
@@ -229,7 +229,7 @@ const importe = computed(() => unidades.value * 180)
           <a v-else class="accion clara" href="#ejemplos">Ver ejemplos <Icono nombre="flecha" /></a>
         </div>
         <div class="creditos">
-          <span>© {{ anio }} tienda.ia.bo</span>
+          <span>© {{ anio }} tienda.saavedra.ia.bo</span>
           <a href="#inicio">Volver arriba <Icono nombre="flecha" /></a>
         </div>
       </div>

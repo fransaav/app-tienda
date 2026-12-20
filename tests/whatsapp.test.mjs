@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-globalThis.window = { location: new URL('https://tienda.ia.bo/') }
+globalThis.window = { location: new URL('https://tienda.saavedra.ia.bo/') }
 const { mensajePedido } = await import('../src/lib/whatsapp.js')
 const { resumirPedido } = await import('../src/lib/carrito.js')
 delete globalThis.window
@@ -33,7 +33,7 @@ test('el comprobante incluye referencia, importes, mapa y firma', () => {
   assert.match(texto, /\*2 × Torta\*\n   Bs 180 × 2 = Bs 360/)
   assert.match(texto, /💰 \*Total: Bs 365\*\n🏷️ Ahorro: Bs 40\n━/)
   assert.match(texto, /Nombre: Ana\n🚚 Entrega: Delivery\n📍 Dirección: Calle 21 #5\nhttps:\/\/www\.google\.com\/maps\/search\/\?api=1&query=Calle%2021%20%235/)
-  assert.match(texto, /_Pedido desde tienda\.ia\.bo_$/)
+  assert.match(texto, /_Pedido desde tienda\.saavedra\.ia\.bo_$/)
 })
 
 test('el minimalista no usa emojis decorativos', () => {
@@ -59,7 +59,7 @@ test('el compacto usa una línea por dato', () => {
 test('las opciones ocultan mapa, ahorro, cierre y firma, y el saludo va primero', () => {
   const texto = armar({ saludo: 'Buenas', mostrarMapa: false, mostrarAhorro: false, cierre: '', firma: '' })
   assert.match(texto, /^Buenas\n\n/)
-  assert.doesNotMatch(texto, /google|Ahorro|Gracias|tienda\.ia\.bo/)
+  assert.doesNotMatch(texto, /google|Ahorro|Gracias|tienda\.saavedra\.ia\.bo/)
 })
 
 test('la dirección solo aparece si la entrega la requiere', () => {

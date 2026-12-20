@@ -39,7 +39,7 @@ watch(() => [ruta.path, estado.cargando], () => nextTick(medir))
 </script>
 
 <template>
-  <!-- Sin tienda: landing de tienda.ia.bo -->
+  <!-- Sin tienda: landing de tienda.saavedra.ia.bo -->
   <RouterView v-if="!ubicacion.slug && !estado.error" />
 
   <div v-else-if="estado.cargando" class="centro"><div class="spinner" aria-label="Cargando" /></div>

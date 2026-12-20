@@ -41,7 +41,7 @@ function editar() {
     aria-describedby="detalle-consulta" @click.self="dialogo.close()">
     <div class="interior">
       <div class="franja">
-        <span><img src="/portada/bolsa.svg" width="26" height="28" alt="" /> tienda.ia.bo</span>
+        <span><img src="/portada/bolsa.svg" width="26" height="28" alt="" /> tienda.saavedra.ia.bo</span>
         <button class="cerrar" type="button" aria-label="Cerrar consulta" @click="dialogo.close()">
           <Icono nombre="cerrar" />
         </button>

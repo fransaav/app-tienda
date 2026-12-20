@@ -102,7 +102,7 @@ async function compartir() {
 
     <div class="pie-base">
       <span>© {{ anio }} {{ t.nombre }}</span>
-      <a href="https://tienda.ia.bo" target="_blank" rel="noopener">Catálogo hecho con <b>tienda.ia.bo</b></a>
+      <a href="https://tienda.saavedra.ia.bo" target="_blank" rel="noopener">Catálogo hecho con <b>tienda.saavedra.ia.bo</b></a>
     </div>
   </footer>
 </template>

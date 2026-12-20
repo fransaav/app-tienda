@@ -101,7 +101,7 @@ test('cada negocio conserva sus opciones y hereda solo las que faltan', () => {
     plantilla: 'comprobante',
     saludo: '',
     cierre: '¿Me confirmas la disponibilidad? ¡Gracias! 😊',
-    firma: 'Pedido desde tienda.ia.bo',
+    firma: 'Pedido desde tienda.saavedra.ia.bo',
     emoji: '🛍️',
     mostrarMapa: true,
     mostrarAhorro: true,

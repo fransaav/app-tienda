@@ -2,7 +2,7 @@
 import { textosModo } from './modos.js'
 
 export { MODOS } from './modos.js'
-export const DOMINIO = 'tienda.ia.bo'
+export const DOMINIO = 'tienda.saavedra.ia.bo'
 
 export const PLANTILLAS_PEDIDO = ['comprobante', 'minimalista', 'personalizado', 'compacto']
 

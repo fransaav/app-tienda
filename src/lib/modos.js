@@ -34,7 +34,7 @@ const TEXTOS = {
     introPersonalizado: 'Me gustaría hacer este pedido.',
     mensaje: {
       cierre: '¿Me confirmas la disponibilidad? ¡Gracias! 😊',
-      firma: 'Pedido desde tienda.ia.bo',
+      firma: 'Pedido desde tienda.saavedra.ia.bo',
       emoji: '🛍️',
     },
   },
@@ -69,7 +69,7 @@ const TEXTOS = {
     introPersonalizado: 'Me gustaría agendar una cita.',
     mensaje: {
       cierre: '¿Me confirman qué horario tienen disponible? ¡Gracias!',
-      firma: 'Solicitud desde tienda.ia.bo',
+      firma: 'Solicitud desde tienda.saavedra.ia.bo',
       emoji: '📅',
     },
   },

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { beforeEach, test } from 'node:test'
 import { computed } from 'vue'
 
-globalThis.window = { location: new URL('https://tienda.ia.bo/') }
+globalThis.window = { location: new URL('https://tienda.saavedra.ia.bo/') }
 const { estado } = await import('../src/lib/tienda.js')
 const { cantidad, cambiar, lineas, resumen, totalUnidades, vaciar } = await import('../src/lib/carrito.js')
 const { enlaceWhatsApp, mensajePedido } = await import('../src/lib/whatsapp.js')

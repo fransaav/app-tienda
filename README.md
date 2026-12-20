@@ -1,7 +1,7 @@
-# tienda.ia.bo: catálogos con pedido por WhatsApp
+# tienda.saavedra.ia.bo: catálogos con pedido por WhatsApp
 
 Plantilla para publicar catálogos de negocios. Cada negocio tiene su subdominio
-(`regalos-maria.tienda.ia.bo`); el cliente arma su pedido y lo envía por WhatsApp
+(`regalos-maria.tienda.saavedra.ia.bo`); el cliente arma su pedido y lo envía por WhatsApp
 con un mensaje ya redactado. No hay pagos, base de datos ni API de WhatsApp.
 
 - **App:** Vue 3 + Vite + Vue Router (CSS propio, sin librería de componentes).
@@ -23,13 +23,13 @@ npm run deploy     # build + publicar en Cloudflare
 
 | URL | Qué muestra |
 |---|---|
-| `tienda.ia.bo` | Landing de ventas |
-| `www.tienda.ia.bo` | Redirige a `tienda.ia.bo` |
-| `<slug>.tienda.ia.bo/` | Catálogo (filtro: `?cat=Tazas`) |
-| `<slug>.tienda.ia.bo/carrito` | Pedido y botón "Pedir por WhatsApp" |
-| `<slug>.tienda.ia.bo/p/<id>` | Detalle de un producto |
-| `<slug>.tienda.ia.bo/qr` | QR del catálogo para descargar desde el pie de la tienda |
-| `tienda.ia.bo/c/<slug>/...` | La misma tienda por ruta (para pruebas o sin subdominio) |
+| `tienda.saavedra.ia.bo` | Landing de ventas |
+| `www.tienda.saavedra.ia.bo` | Redirige a `tienda.saavedra.ia.bo` |
+| `<slug>.tienda.saavedra.ia.bo/` | Catálogo (filtro: `?cat=Tazas`) |
+| `<slug>.tienda.saavedra.ia.bo/carrito` | Pedido y botón "Pedir por WhatsApp" |
+| `<slug>.tienda.saavedra.ia.bo/p/<id>` | Detalle de un producto |
+| `<slug>.tienda.saavedra.ia.bo/qr` | QR del catálogo para descargar desde el pie de la tienda |
+| `tienda.saavedra.ia.bo/c/<slug>/...` | La misma tienda por ruta (para pruebas o sin subdominio) |
 
 En local:
 
@@ -128,7 +128,7 @@ que necesite. Estos son los valores predeterminados.
     "saludo": "",
     "emoji": "🛍️",
     "cierre": "¿Me confirmas la disponibilidad? ¡Gracias! 😊",
-    "firma": "Pedido desde tienda.ia.bo",
+    "firma": "Pedido desde tienda.saavedra.ia.bo",
     "mostrarMapa": true,
     "mostrarAhorro": true
   }
@@ -198,12 +198,12 @@ cada push a `main` compila y publica solo (otras ramas generan una vista previa)
 
 ## Publicar en Cloudflare como Worker (alternativa)
 
-1. Agrega `tienda.ia.bo` como zona en Cloudflare y cambia los nameservers en NIC.bo.
-2. En DNS crea un registro `AAAA` con nombre `*`, valor `100::` y proxy activado (nube naranja).
+1. Ten la zona `ia.bo` en Cloudflare (nameservers apuntando a Cloudflare en NIC.bo).
+2. En DNS crea un registro `AAAA` con nombre `*.tienda.saavedra`, valor `100::` y proxy activado (nube naranja).
 3. En `wrangler.toml` descomenta el bloque `routes`.
 4. `npx wrangler login` y luego `npm run deploy`.
 
-El certificado SSL gratuito de Cloudflare cubre `tienda.ia.bo` y `*.tienda.ia.bo`.
+El certificado SSL gratuito solo cubre un nivel (`*.ia.bo`): para subdominios de tiendas bajo `tienda.saavedra.ia.bo` hace falta un certificado avanzado (de pago).
 
 ## Configuración opcional
 

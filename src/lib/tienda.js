@@ -2,9 +2,9 @@ import { reactive } from 'vue'
 import { DOMINIO, esSlugValido, slugEnRuta, subdominioDe } from './config.js'
 
 // Decide qué tienda mostrar a partir de la URL.
-//   regalos-maria.tienda.ia.bo/...   → modo "subdominio" (datos en /data.json, /img/*)
-//   tienda.ia.bo/c/regalos-maria/... → modo "ruta"       (datos en /tiendas/<slug>/...)
-//   tienda.ia.bo                     → sin tienda: landing
+//   regalos-maria.tienda.saavedra.ia.bo/...   → modo "subdominio" (datos en /data.json, /img/*)
+//   tienda.saavedra.ia.bo/c/regalos-maria/... → modo "ruta"       (datos en /tiendas/<slug>/...)
+//   tienda.saavedra.ia.bo                     → sin tienda: landing
 export function resolverTienda(loc = window.location) {
   const sub = subdominioDe(loc.hostname, import.meta.env?.VITE_DOMINIO || DOMINIO)
   const porSubdominio = sub && sub !== 'www'

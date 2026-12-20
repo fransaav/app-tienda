@@ -25,7 +25,7 @@ export function prepararConsulta({ negocio, cantidad, ciudad }) {
     '',
     'Quisiera conocer los precios y los requisitos para empezar.',
     '',
-    '🌐 _Consulta desde tienda.ia.bo_',
+    '🌐 _Consulta desde tienda.saavedra.ia.bo_',
   ].join('\n')
 
   return { errores, texto }

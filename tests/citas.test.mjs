@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { beforeEach, test } from 'node:test'
 
-globalThis.window = { location: new URL('https://tienda.ia.bo/') }
+globalThis.window = { location: new URL('https://tienda.saavedra.ia.bo/') }
 const { estado, precio } = await import('../src/lib/tienda.js')
 const { cantidad, cambiar, lineas, resumen, vaciar } = await import('../src/lib/carrito.js')
 const { mensajePedido } = await import('../src/lib/whatsapp.js')
@@ -58,7 +58,7 @@ test('el mensaje habla de una cita, sin cantidades, con el tipo de consulta y la
   assert.match(texto, /\*Brackets\*\n   Se cotiza en la consulta/)
   assert.match(texto, /Algunos servicios se cotizan en la consulta\./)
   assert.match(texto, /👤 \*DATOS DEL PACIENTE\*\nNombre: Ana\n🩺 Tipo de consulta: Primera consulta\n📅 Fecha:/)
-  assert.match(texto, /_Solicitud desde tienda\.ia\.bo_$/)
+  assert.match(texto, /_Solicitud desde tienda\.saavedra\.ia\.bo_$/)
   assert.doesNotMatch(texto, /×|PEDIDO|Entrega:/)
 })
 
@@ -67,6 +67,6 @@ test('las pistas del formulario y los valores por defecto del mensaje usan el vo
   assert.equal(sinTipo.pista, 'Elige el tipo de consulta.')
   const sinFecha = prepararEntrega(estado.tienda, { nombre: 'Ana', entrega: 'Ya soy paciente', fecha: '' })
   assert.equal(sinFecha.pista, 'Elige una fecha válida para tu cita.')
-  assert.equal(opcionesPedido(estado.tienda).firma, 'Solicitud desde tienda.ia.bo')
+  assert.equal(opcionesPedido(estado.tienda).firma, 'Solicitud desde tienda.saavedra.ia.bo')
   assert.equal(opcionesPedido({ modo: 'citas', mensajePedido: { firma: 'Mía' } }).firma, 'Mía')
 })

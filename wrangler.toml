@@ -2,15 +2,15 @@ name = "tienda-catalogo"
 main = "worker/index.js"
 compatibility_date = "2026-12-01"
 
-# Activa estas rutas cuando tienda.ia.bo ya esté como zona en tu cuenta de Cloudflare.
+# Activa estas rutas cuando la zona ia.bo ya esté en tu cuenta de Cloudflare.
 # Además necesitas en DNS un registro "*" con proxy (nube naranja); ver README.
 # routes = [
-#   { pattern = "tienda.ia.bo", custom_domain = true },
-#   { pattern = "*.tienda.ia.bo/*", zone_name = "tienda.ia.bo" },
+#   { pattern = "tienda.saavedra.ia.bo", custom_domain = true },
+#   { pattern = "*.tienda.saavedra.ia.bo/*", zone_name = "ia.bo" },
 # ]
 
 [vars]
-DOMINIO = "tienda.ia.bo"
+DOMINIO = "tienda.saavedra.ia.bo"
 
 [assets]
 directory = "./dist"
