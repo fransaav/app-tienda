@@ -7,7 +7,14 @@ import '@fontsource/oswald/latin-700.css'
 import '@fontsource/poppins/latin-400.css'
 import '@fontsource/poppins/latin-500.css'
 import '@fontsource/poppins/latin-600.css'
+import '@fontsource/fraunces/latin-600.css'
+import '@fontsource/fraunces/latin-700.css'
+import '@fontsource/fraunces/latin-600-italic.css'
+import '@fontsource/nunito/latin-400.css'
+import '@fontsource/nunito/latin-600.css'
+import '@fontsource/nunito/latin-800.css'
 import './estilos.css'
+import './temas/dulce.css'
 
 const routes = ubicacion.slug
   ? [

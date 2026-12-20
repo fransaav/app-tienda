@@ -14,6 +14,7 @@
   "fotosSinFondo": true,
   "horario": "Lun a Sáb, 9:00 – 20:00",
   "direccion": "Sopocachi, La Paz",
+  "redes": {"instagram": "demo.regalosmaria", "facebook": "demo.regalosmaria"},
   "entrega": ["Retiro en tienda", "Envío a domicilio"],
   "productos": [
     {

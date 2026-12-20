@@ -16,7 +16,7 @@ const guardado = leer()
 // items: { [idProducto]: cantidad }
 export const carrito = reactive({
   items: guardado.items || {},
-  cliente: { nombre: '', entrega: '', direccion: '', nota: '', ...guardado.cliente },
+  cliente: { nombre: '', entrega: '', direccion: '', fecha: '', nota: '', ...guardado.cliente },
 })
 
 if (ubicacion.slug) {

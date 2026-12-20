@@ -11,6 +11,8 @@
     "validar": "node scripts/validar.mjs"
   },
   "dependencies": {
+    "@fontsource/fraunces": "^5.3.2",
+    "@fontsource/nunito": "^5.3.1",
     "@fontsource/oswald": "^5.3.1",
     "@fontsource/poppins": "^5.3.1",
     "qrcode": "^1.5.4",

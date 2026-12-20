@@ -13,9 +13,18 @@ export function mensajePedido({ tienda, lineas, total, cliente, hayPreciosAConsu
   partes.push('', `*Total: ${precio(total, m)}*${hayPreciosAConsultar ? ' (más productos a consultar)' : ''}`)
   if (cliente.nombre) partes.push(`Nombre: ${cliente.nombre}`)
   if (cliente.entrega) partes.push(`Entrega: ${cliente.entrega}`)
+  if (cliente.fecha) partes.push(`Para el: ${fechaLegible(cliente.fecha)}`)
   if (cliente.direccion) partes.push(`Dirección: ${cliente.direccion}`)
   if (cliente.nota) partes.push(`Nota: ${cliente.nota}`)
   return partes.join('\n')
+}
+
+// "2026-12-27" → "sábado 27 de diciembre" (se arma en hora local para no correr un día)
+function fechaLegible(iso) {
+  const [a, m, d] = iso.split('-').map(Number)
+  return new Intl.DateTimeFormat('es-BO', { weekday: 'long', day: 'numeric', month: 'long' }).format(
+    new Date(a, m - 1, d),
+  )
 }
 
 export function mensajeConsulta(tienda, producto) {

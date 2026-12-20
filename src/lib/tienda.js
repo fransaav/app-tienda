@@ -54,6 +54,8 @@ export async function cargarTienda() {
 // Paleta: "colores": { "primario", "secundario", "acento" }.
 // "colorPrimario" (formato anterior) se sigue aceptando.
 function aplicarColores(data) {
+  // Tema visual: "afiche" (por defecto) o "dulce". Los estilos de cada tema cuelgan de html[data-tema].
+  document.documentElement.dataset.tema = data.tema || 'afiche'
   const c = { primario: data.colorPrimario, ...data.colores }
   const raiz = document.documentElement.style
   if (c.primario) raiz.setProperty('--color', c.primario)

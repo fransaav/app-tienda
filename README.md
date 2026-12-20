@@ -67,10 +67,13 @@ No hace falta tocar DNS ni Cloudflare: el subdominio funciona en cuanto se publi
     "titulo": "Regalos María",            // por defecto, "nombre"
     "insignia": { "arriba": "Envío en", "grande": "24h", "abajo": "La Paz" } // sin insignia, el escudo muestra el logo
   },
-  "vista": "filas",                       // "filas" (afiche, por defecto) o "grilla" (compacta)
+  "tema": "afiche",                       // "afiche" o "dulce" (ver Temas)
+  "vista": "filas",                       // "filas", "grilla" (compacta) o "menu" (por categorías)
   "fotosSinFondo": true,                  // fotos PNG/WebP recortadas: el producto sobresale del cuadro
   "horario": "Lun a Sáb, 9:00 – 20:00",
   "direccion": "Sopocachi, La Paz",
+  "mapa": "https://maps.app.goo.gl/…",    // opcional; sin esto, el pie busca la dirección en Google Maps
+  "redes": { "instagram": "usuario", "facebook": "pagina", "tiktok": "usuario" }, // opcional, en el pie de página
   "entrega": ["Retiro en tienda", "Envío a domicilio"], // si una opción dice envío/domicilio/delivery, se pide la dirección
   "productos": [
     {
@@ -91,6 +94,39 @@ No hace falta tocar DNS ni Cloudflare: el subdominio funciona en cuanto se publi
 ```
 
 `colorPrimario` (formato anterior) se sigue aceptando como color primario.
+
+### Temas
+
+| `tema` | Pensado para | Cómo se ve | Vista por defecto |
+|---|---|---|---|
+| `"afiche"` (por defecto) | Tecnología, regalos, tiendas en general | Degradado verde→azul, acento lima, títulos condensados en mayúsculas, filas alternadas con burbuja de precio | `"filas"` |
+| `"dulce"` | Repostería, panadería, cafeterías | Crema y cacao con frambuesa, serif Fraunces, fotos en arco, festón de encaje, menú por categorías con línea de puntos hasta el precio | `"menu"` |
+
+Ejemplos: `regalos-maria` usa `afiche` y `reposteria` usa `dulce`.
+
+Campos extra que aprovecha el tema `dulce` (todos opcionales):
+
+```jsonc
+{
+  "portada": {
+    "etiqueta": "Hecho en casa, con amor",
+    "imagen": "img/portada.webp",           // foto en el arco de la portada
+    "insignia": { "arriba": "Pedidos con", "grande": "24h", "abajo": "de anticipación" }, // sello
+    "datos": ["🎂 Tortas por encargo", "🛵 Delivery"]                                   // píldoras
+  },
+  "productos": [{ "destacado": true }]      // tarjeta grande con cinta "El favorito"
+}
+```
+
+### Pedidos por encargo (cualquier tema)
+
+```jsonc
+{
+  "pedirFecha": true,         // el carrito pide la fecha de entrega y la incluye en el mensaje
+  "anticipacionDias": 1,      // fecha mínima: hoy + N días
+  "notaEjemplo": "Ej. escribir \"Feliz cumple\" en la torta"  // texto de ejemplo del campo Nota
+}
+```
 
 **Fotos:** para el efecto de afiche usa fotos del producto con el fondo quitado
 (PNG o WebP transparente) y `"fotosSinFondo": true`. Si las fotos tienen fondo,

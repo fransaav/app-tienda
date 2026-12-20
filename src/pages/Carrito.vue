@@ -9,8 +9,27 @@ const t = computed(() => estado.tienda)
 const opcionesEntrega = computed(() => t.value.entrega || [])
 const pideDireccion = computed(() => /env[ií]o|domicilio|delivery/i.test(carrito.cliente.entrega))
 
+// Fecha de entrega (para pedidos por encargo): "pedirFecha": true, "anticipacionDias": 1
+const pideFecha = computed(() => !!t.value.pedirFecha)
+const fechaMinima = computed(() => {
+  const d = new Date()
+  d.setDate(d.getDate() + (Number(t.value.anticipacionDias) || 0))
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+})
+const faltaFecha = computed(
+  () => pideFecha.value && (!carrito.cliente.fecha || carrito.cliente.fecha < fechaMinima.value),
+)
+
 const faltaEntrega = computed(() => opcionesEntrega.value.length > 0 && !carrito.cliente.entrega)
-const listo = computed(() => lineas.value.length > 0 && carrito.cliente.nombre.trim() && !faltaEntrega.value)
+const listo = computed(
+  () => lineas.value.length > 0 && carrito.cliente.nombre.trim() && !faltaEntrega.value && !faltaFecha.value,
+)
+const pista = computed(() => {
+  if (!carrito.cliente.nombre.trim()) return 'Escribe tu nombre para continuar.'
+  if (faltaEntrega.value) return 'Elige cómo quieres recibir tu pedido.'
+  if (faltaFecha.value) return 'Elige la fecha de entrega.'
+  return ''
+})
 
 const enlace = computed(() =>
   enlaceWhatsApp(
@@ -20,7 +39,11 @@ const enlace = computed(() =>
       lineas: lineas.value,
       total: total.value,
       hayPreciosAConsultar: hayPreciosAConsultar.value,
-      cliente: { ...carrito.cliente, direccion: pideDireccion.value ? carrito.cliente.direccion : '' },
+      cliente: {
+        ...carrito.cliente,
+        direccion: pideDireccion.value ? carrito.cliente.direccion : '',
+        fecha: pideFecha.value ? carrito.cliente.fecha : '',
+      },
     }),
   ),
 )
@@ -76,9 +99,17 @@ const enlace = computed(() =>
           <input v-model="carrito.cliente.direccion" autocomplete="street-address" placeholder="Ej. Calle 21 de Calacoto" />
         </label>
 
+        <label v-if="pideFecha">
+          Fecha de entrega
+          <input v-model="carrito.cliente.fecha" type="date" :min="fechaMinima" required />
+          <small v-if="t.anticipacionDias" class="nota-chica">
+            Pedidos con al menos {{ t.anticipacionDias }} día{{ t.anticipacionDias > 1 ? 's' : '' }} de anticipación.
+          </small>
+        </label>
+
         <label>
           Nota (opcional)
-          <textarea v-model="carrito.cliente.nota" rows="2" placeholder="Ej. envolver para regalo" />
+          <textarea v-model="carrito.cliente.nota" rows="2" :placeholder="t.notaEjemplo || 'Ej. envolver para regalo'" />
         </label>
       </form>
 
@@ -93,7 +124,7 @@ const enlace = computed(() =>
         Pedir por WhatsApp
       </a>
       <p v-if="!listo" class="nota-chica centrado">
-        {{ !carrito.cliente.nombre.trim() ? 'Escribe tu nombre para continuar.' : 'Elige cómo quieres recibir tu pedido.' }}
+        {{ pista }}
       </p>
 
       <button class="vaciar" @click="vaciar">Vaciar pedido</button>

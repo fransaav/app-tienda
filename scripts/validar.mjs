@@ -47,7 +47,18 @@ for (const slug of slugs) {
     if (!['primario', 'secundario', 'acento'].includes(k)) aviso(slug, `"colores.${k}" no se usa`)
     else if (!hex.test(v)) error(slug, `"colores.${k}" debe ser #rrggbb`)
   }
-  if (t.vista && !['filas', 'grilla'].includes(t.vista)) error(slug, '"vista" debe ser "filas" o "grilla"')
+  if (t.vista && !['filas', 'grilla', 'menu'].includes(t.vista)) error(slug, '"vista" debe ser "filas", "grilla" o "menu"')
+  if (t.tema && !['afiche', 'dulce'].includes(t.tema)) error(slug, '"tema" debe ser "afiche" o "dulce"')
+  if (t.pedirFecha != null && typeof t.pedirFecha !== 'boolean') error(slug, '"pedirFecha" debe ser true o false')
+  if (t.anticipacionDias != null && !(Number.isInteger(t.anticipacionDias) && t.anticipacionDias >= 0)) {
+    error(slug, '"anticipacionDias" debe ser un número entero (0, 1, 2…)')
+  }
+  if (t.portada?.imagen) revisarArchivo(t.portada.imagen, 'portada.imagen')
+  for (const [red, v] of Object.entries(t.redes || {})) {
+    if (!['instagram', 'facebook', 'tiktok'].includes(red)) aviso(slug, `"redes.${red}" no se muestra (usa instagram, facebook o tiktok)`)
+    else if (typeof v !== 'string' || !v.trim()) error(slug, `"redes.${red}" debe ser el usuario o la URL`)
+  }
+  if (t.mapa && !/^https?:\/\//.test(t.mapa)) error(slug, '"mapa" debe ser una URL (ej. enlace de Google Maps)')
   if (t.entrega && !Array.isArray(t.entrega)) error(slug, '"entrega" debe ser una lista')
   revisarArchivo(t.logo, 'logo')
   revisarArchivo(t.imagenCompartir, 'imagenCompartir')

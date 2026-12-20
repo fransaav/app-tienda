@@ -2,6 +2,7 @@
 import { estado, ubicacion, archivo } from './lib/tienda.js'
 import { useRoute } from 'vue-router'
 import BarraCarrito from './components/BarraCarrito.vue'
+import PieTienda from './components/PieTienda.vue'
 const ruta = useRoute()
 const recargar = () => window.location.reload()
 </script>
@@ -37,11 +38,7 @@ const recargar = () => window.location.reload()
     <main class="contenido">
       <RouterView />
     </main>
-    <footer class="pie">
-      <span v-if="estado.tienda.horario">🕒 {{ estado.tienda.horario }}</span>
-      <span v-if="estado.tienda.direccion">📍 {{ estado.tienda.direccion }}</span>
-      <a href="https://tienda.ia.bo" target="_blank" rel="noopener">Hecho con tienda.ia.bo</a>
-    </footer>
+    <PieTienda />
     <BarraCarrito />
   </template>
 </template>

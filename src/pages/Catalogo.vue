@@ -5,12 +5,15 @@ import { estado } from '../lib/tienda.js'
 import Portada from '../components/Portada.vue'
 import FilaProducto from '../components/FilaProducto.vue'
 import ProductoCard from '../components/ProductoCard.vue'
+import PortadaDulce from '../components/dulce/PortadaDulce.vue'
+import MenuDulce from '../components/dulce/MenuDulce.vue'
 
 const ruta = useRoute()
 const router = useRouter()
 
-// "vista": "filas" (por defecto, estilo afiche) o "grilla" (compacta, para catálogos grandes)
-const grilla = computed(() => estado.tienda.vista === 'grilla')
+const dulce = computed(() => estado.tienda.tema === 'dulce')
+// "vista": "filas" (afiche), "grilla" (compacta) o "menu" (por categorías, por defecto en el tema dulce)
+const vista = computed(() => estado.tienda.vista || (dulce.value ? 'menu' : 'filas'))
 
 const categorias = computed(() => [
   ...new Set(estado.tienda.productos.map((p) => p.categoria).filter(Boolean)),
@@ -27,7 +30,8 @@ const visibles = computed(() =>
 </script>
 
 <template>
-  <Portada />
+  <PortadaDulce v-if="dulce" />
+  <Portada v-else />
 
   <nav v-if="categorias.length > 1" class="categorias" aria-label="Categorías">
     <button :class="{ activa: !activa }" @click="elegir('')">Todo</button>
@@ -36,7 +40,8 @@ const visibles = computed(() =>
     </button>
   </nav>
 
-  <section v-if="grilla" class="grilla">
+  <MenuDulce v-if="vista === 'menu'" :productos="visibles" />
+  <section v-else-if="vista === 'grilla'" class="grilla">
     <ProductoCard v-for="p in visibles" :key="p.id" :producto="p" />
   </section>
   <section v-else class="filas">

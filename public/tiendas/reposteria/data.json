@@ -1,0 +1,89 @@
+{
+  "nombre": "Repostería",
+  "descripcion": "Tortas, postres y dulces horneados cada día. Elige tus favoritos y agenda la entrega por WhatsApp.",
+  "whatsapp": "59170000001",
+  "moneda": "Bs",
+  "logo": "img/logo.svg",
+  "tema": "dulce",
+  "vista": "menu",
+  "fotosSinFondo": true,
+  "colores": { "primario": "#d9577a", "secundario": "#4a2c22", "acento": "#f4cf6b" },
+  "portada": {
+    "etiqueta": "Hecho en casa, con amor",
+    "imagen": "img/portada.svg",
+    "insignia": { "arriba": "Pedidos con", "grande": "24h", "abajo": "de anticipación" },
+    "datos": ["🎂 Tortas por encargo", "🛵 Delivery en la ciudad", "🌾 Opciones sin gluten"]
+  },
+  "pedirFecha": true,
+  "anticipacionDias": 1,
+  "notaEjemplo": "Ej. escribir \"Feliz cumple, Sofi\" en la torta",
+  "horario": "Mar a Dom, 8:00 – 19:00",
+  "direccion": "Zona Sur, La Paz",
+  "redes": {"instagram": "demo.reposteria", "tiktok": "demo.reposteria"},
+  "entrega": ["Retiro en el local", "Delivery"],
+  "productos": [
+    {
+      "id": "torta-chocolate", "nombre": "Torta de chocolate", "subtitulo": "Húmeda, con ganache",
+      "precio": 180, "foto": "img/torta-chocolate.svg", "categoria": "Tortas", "destacado": true,
+      "descripcion": "Bizcocho de cacao bañado en ganache de chocolate semiamargo y relleno de dulce de leche. Nuestra receta más pedida.",
+      "detalles": { "Porciones": "12 porciones", "Tamaño": "22 cm", "Encargo": "Con 24 h" }
+    },
+    {
+      "id": "tres-leches", "nombre": "Tres leches", "subtitulo": "Con canela",
+      "precio": 150, "foto": "img/tres-leches.svg", "categoria": "Tortas",
+      "descripcion": "Esponjoso bizcocho bañado en tres leches y cubierto de merengue suizo.",
+      "detalles": { "Porciones": "10 porciones", "Encargo": "Con 24 h" }
+    },
+    {
+      "id": "cheesecake-maracuya", "nombre": "Cheesecake de maracuyá",
+      "precio": 165, "precioAntes": 185, "foto": "img/cheesecake.svg", "categoria": "Tortas",
+      "descripcion": "Base de galleta, crema de queso horneada y coulis de maracuyá.",
+      "detalles": { "Porciones": "10 porciones", "Sin horno": "Base crocante" }
+    },
+    {
+      "id": "tarta-frutillas", "nombre": "Tarta de frutillas",
+      "precio": 140, "foto": "img/tarta-frutillas.svg", "categoria": "Tortas",
+      "descripcion": "Masa sablé, crema pastelera de vainilla y frutillas frescas.",
+      "detalles": { "Porciones": "8 porciones" },
+      "disponible": false
+    },
+    {
+      "id": "cupcakes", "nombre": "Cupcakes decorados", "subtitulo": "Caja de 6",
+      "precio": 60, "foto": "img/cupcakes.svg", "categoria": "Postres individuales",
+      "descripcion": "Vainilla o chocolate con frosting de colores. Indica los sabores en la nota.",
+      "detalles": { "Unidades": "6 unidades", "Sabores": "Vainilla o chocolate" }
+    },
+    {
+      "id": "pie-limon", "nombre": "Pie de limón", "subtitulo": "Porción",
+      "precio": 18, "foto": "img/pie-limon.svg", "categoria": "Postres individuales",
+      "descripcion": "Crema de limón ácida y merengue tostado sobre masa quebrada."
+    },
+    {
+      "id": "flan", "nombre": "Flan casero", "subtitulo": "Porción",
+      "precio": 12, "foto": "img/flan.svg", "categoria": "Postres individuales",
+      "descripcion": "Flan de huevo con caramelo, como el de la abuela.",
+      "detalles": { "Sin gluten": "Sin gluten" }
+    },
+    {
+      "id": "brownies", "nombre": "Brownies con nuez", "subtitulo": "Caja de 4",
+      "precio": 40, "foto": "img/brownies.svg", "categoria": "Para el café",
+      "descripcion": "Densos, con centro húmedo y nueces tostadas."
+    },
+    {
+      "id": "alfajores", "nombre": "Alfajores de maicena", "subtitulo": "Docena",
+      "precio": 36, "foto": "img/alfajores.svg", "categoria": "Para el café",
+      "descripcion": "Rellenos de dulce de leche y rebozados en coco rallado.",
+      "detalles": { "Unidades": "12 unidades" }
+    },
+    {
+      "id": "donas", "nombre": "Donas glaseadas", "subtitulo": "Caja de 6",
+      "precio": 42, "foto": "img/donas.svg", "categoria": "Para el café",
+      "descripcion": "Glaseado de frutilla, chocolate y vainilla con grageas."
+    },
+    {
+      "id": "galletas-decoradas", "nombre": "Galletas decoradas", "subtitulo": "Por diseño",
+      "precio": null, "foto": "img/galletas.svg", "categoria": "Para el café",
+      "descripcion": "Galletas de mantequilla con glasé real para cumpleaños y eventos. Cotizamos según diseño y cantidad."
+    }
+  ]
+}
