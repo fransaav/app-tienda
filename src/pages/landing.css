@@ -56,6 +56,11 @@ header.compacta .cabecera-venta { min-height: 64px; }
 [id] { scroll-margin-top: 72px; }
 .marca { transition: font-size .25s; display: flex; align-items: center; gap: 9px; color: inherit; font-size: 1.62rem; font-weight: 700; letter-spacing: -.06em; text-transform: none; white-space: nowrap; }
 .marca span span { color: var(--verde); }
+/* Con el dominio largo, ".saavedra.ia.bo" baja a una segunda línea donde no cabe junto al menú. */
+@media (min-width: 921px) and (max-width: 1150px) {
+  .marca > span { display: grid; line-height: .95; }
+  .marca span span { font-size: .6em; letter-spacing: -.03em; }
+}
 nav { display: flex; align-items: center; gap: clamp(22px, 3vw, 46px); }
 nav a { font-size: .93rem; font-weight: 500; padding-block: 12px; }
 .menu-movil { display: none; }
@@ -258,6 +263,8 @@ footer { background: var(--oscuro); color: white; }
   .cabecera-venta { min-height: 68px; gap: 8px; }
   .marca { font-size: 1.24rem; gap: 5px; }
   .marca img { width: 31px; height: 34px; }
+  .marca > span { display: grid; line-height: .95; }
+  .marca span span { font-size: .6em; letter-spacing: -.03em; }
   .oscura { font-size: .8rem; min-height: 40px; padding: 10px 14px; gap: 5px; }
   .oscura .icono { width: 17px; }
   .origen { font-size: .82rem; }
