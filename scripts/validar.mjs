@@ -2,7 +2,7 @@
 // Uso: npm run validar [directorio-de-tiendas]
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
-import { SLUG_RE, RESERVADOS } from '../src/lib/config.js'
+import { SLUG_RE, RESERVADOS, PLANTILLAS_PEDIDO, MODOS, opcionesPedido } from '../src/lib/config.js'
 
 const RAIZ = process.argv[2] || join(import.meta.dirname, '..', 'public', 'tiendas')
 const MAX_IMG_KB = 400
@@ -13,6 +13,25 @@ const error = (slug, msg) => (errores++, console.error(`  ✗ [${slug}] ${msg}`)
 const aviso = (slug, msg) => (avisos++, console.warn(`  ! [${slug}] ${msg}`))
 const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
 const esTexto = (v) => typeof v === 'string' && v.trim().length > 0
+const esIcono = (v) => esTexto(v) && !/[\r\n]/.test(v) && [...v].length <= 16
+const mensajeBase = opcionesPedido({})
+
+function revisarMensaje(slug, mensaje) {
+  if (mensaje === undefined) return
+  if (!esObjeto(mensaje)) return error(slug, '"mensajePedido" debe ser un objeto')
+  for (const [campo, valor] of Object.entries(mensaje)) {
+    const ref = `"mensajePedido.${campo}"`
+    if (!Object.hasOwn(mensajeBase, campo)) error(slug, `${ref} es una opción desconocida`)
+    else if (campo === 'plantilla' && !PLANTILLAS_PEDIDO.includes(valor)) {
+      error(slug, `${ref} debe ser una de estas opciones: ${PLANTILLAS_PEDIDO.join(', ')}`)
+    } else if (campo === 'emoji' && !esIcono(valor)) {
+      error(slug, `${ref} debe ser un texto de 1 a 16 caracteres en una línea`)
+    } else if (typeof valor !== typeof mensajeBase[campo]) {
+      const tipo = typeof mensajeBase[campo] === 'boolean' ? 'true o false sin comillas' : 'un texto'
+      error(slug, `${ref} debe ser ${tipo}`)
+    }
+  }
+}
 
 const slugs = readdirSync(RAIZ).filter((d) => statSync(join(RAIZ, d)).isDirectory())
 console.log(`Validando ${slugs.length} tienda(s)…`)
@@ -50,6 +69,7 @@ for (const slug of slugs) {
     error(slug, '"whatsapp" debe ser el número internacional solo con dígitos, ej. 59171234567')
   }
   if (!t.moneda) aviso(slug, 'falta "moneda" (ej. "Bs")')
+  revisarMensaje(slug, t.mensajePedido)
   const hex = /^#[0-9a-f]{6}$/i
   if (t.colorPrimario && !hex.test(t.colorPrimario)) error(slug, '"colorPrimario" debe ser #rrggbb')
   for (const [k, v] of Object.entries(t.colores || {})) {
@@ -58,6 +78,7 @@ for (const slug of slugs) {
   }
   if (t.vista && !['filas', 'grilla', 'menu'].includes(t.vista)) error(slug, '"vista" debe ser "filas", "grilla" o "menu"')
   if (t.tema && !['afiche', 'dulce'].includes(t.tema)) error(slug, '"tema" debe ser "afiche" o "dulce"')
+  if (t.modo != null && !MODOS.includes(t.modo)) error(slug, `"modo" debe ser uno de estos: ${MODOS.join(', ')}`)
   if (t.pedirFecha != null && typeof t.pedirFecha !== 'boolean') error(slug, '"pedirFecha" debe ser true o false')
   if (t.anticipacionDias != null && !(Number.isInteger(t.anticipacionDias) && t.anticipacionDias >= 0)) {
     error(slug, '"anticipacionDias" debe ser un número entero (0, 1, 2…)')
@@ -100,6 +121,9 @@ for (const slug of slugs) {
     } else if (ids.has(p.id)) error(slug, `${ref}: "id" repetido: ${p.id}`)
     else ids.add(p.id)
     if (!esTexto(p.nombre)) error(slug, `${ref}: "nombre" debe ser un texto no vacío`)
+    if (p.emoji !== undefined && !esIcono(p.emoji)) {
+      error(slug, `${ref}: "emoji" debe ser un texto de 1 a 16 caracteres en una línea`)
+    }
     if (p.disponible !== undefined && typeof p.disponible !== 'boolean') {
       error(slug, `${ref}: "disponible" debe ser true o false sin comillas`)
     }

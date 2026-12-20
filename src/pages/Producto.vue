@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import { textosModo } from '../lib/modos.js'
 import { estado, archivo } from '../lib/tienda.js'
 import { mensajeConsulta, enlaceWhatsApp } from '../lib/whatsapp.js'
 import Cantidad from '../components/Cantidad.vue'
@@ -36,7 +37,7 @@ const consulta = computed(() =>
       </ul>
       <div class="fila-accion">
         <Cantidad v-if="producto.disponible" :id="producto.id" grande />
-        <span v-else class="etiqueta-texto">Agotado por ahora</span>
+        <span v-else class="etiqueta-texto">{{ textosModo(estado.tienda).agotadoLargo }}</span>
       </div>
       <a :href="consulta" target="_blank" rel="noopener" class="enlace-consulta">Consultar por WhatsApp</a>
       <RouterLink to="/" class="volver">← Seguir viendo</RouterLink>

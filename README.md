@@ -41,6 +41,19 @@ El Worker (`worker/index.js`) lee el subdominio y hace lo siguiente:
 - Cualquier página → `index.html` con título, descripción e imagen del negocio (vista previa en WhatsApp).
 - Slug inexistente o reservado → 404 "Catálogo no encontrado".
 
+## Modo citas
+
+Con `"modo": "citas"` el catálogo sirve para agendar servicios (consultorio, peluquería…).
+Ejemplo completo: `public/tiendas/consultorio-dental/`.
+
+- Cada servicio se elige o se quita con un botón, sin cantidades.
+- Los textos cambian: "Tu cita", "Tipo de consulta" (las opciones de `entrega`), "Fecha preferida"
+  y "Solicitar cita por WhatsApp".
+- El precio `0` se muestra como "Sin costo" y `null` como "Se cotiza en la consulta".
+- El mensaje es una "Solicitud de cita" con los datos del paciente. `mensajePedido` puede cambiar
+  saludo, cierre, firma y emoji igual que en una tienda.
+- No hay agenda: el paciente propone una fecha y el negocio confirma el horario por WhatsApp.
+
 ## Agregar un negocio
 
 1. Crea `public/tiendas/<slug>/` (minúsculas, números y guiones).
@@ -57,6 +70,7 @@ No hace falta tocar DNS ni Cloudflare: el subdominio funciona en cuanto se publi
   "nombre": "Regalos María",              // obligatorio
   "descripcion": "Regalos navideños…",     // subtítulo y vista previa
   "whatsapp": "59170000000",              // obligatorio: internacional, solo dígitos
+  "modo": "tienda",                       // "tienda" (pedidos) o "citas" (ver Modo citas)
   "moneda": "Bs",
   "logo": "img/logo.webp",
   "imagenCompartir": "img/portada.jpg",   // vista previa en WhatsApp (JPG/PNG/WebP, ~1200×630)
@@ -100,6 +114,41 @@ Con `precio: null` el importe queda por cotizar. Un pedido mixto muestra un subt
 que solo suma los precios conocidos. Con `precio: 0` el producto es gratuito.
 Las demos incluyen una portada JPG de 1200 × 630 para compartir por WhatsApp.
 Al copiar una tienda, sustituye también el archivo indicado en `imagenCompartir`.
+
+### Mensaje de pedido por WhatsApp
+
+En `public/tiendas/<slug>/data.json`, agrega `mensajePedido` al mismo nivel que
+`whatsapp`. El bloque es opcional y cada negocio puede cambiar solo los campos
+que necesite. Estos son los valores predeterminados.
+
+```json
+{
+  "mensajePedido": {
+    "plantilla": "comprobante",
+    "saludo": "",
+    "emoji": "🛍️",
+    "cierre": "¿Me confirmas la disponibilidad? ¡Gracias! 😊",
+    "firma": "Pedido desde tienda.ia.bo",
+    "mostrarMapa": true,
+    "mostrarAhorro": true
+  }
+}
+```
+
+| `plantilla` | Formato |
+|---|---|
+| `comprobante` | Secciones de productos, importes y datos del cliente, con el total destacado. |
+| `minimalista` | Lista sencilla con los productos y los datos del pedido. |
+| `personalizado` | Usa el emoji de cada producto para distinguirlo en el mensaje. |
+| `compacto` | Resume los productos y la entrega en pocas líneas. |
+
+- `saludo` añade una primera línea. Para omitir el saludo, el cierre o la firma, usa `""` en el campo correspondiente.
+- `emoji` identifica el negocio. Para la plantilla `personalizado` también puedes agregar `"emoji": "🎂"` dentro de un producto. Cada icono admite de 1 a 16 caracteres en una línea.
+- `mostrarMapa` incluye un enlace de Google Maps para buscar la dirección de entrega cuando corresponde. `mostrarAhorro` incluye el descuento calculado con `precioAntes` y `precio`. Usa `false` sin comillas para ocultar cualquiera de los dos.
+
+Para probar otro estilo, cambia `mensajePedido.plantilla` en una de las tiendas
+de ejemplo, ejecuta `npm run validar` y revisa la vista previa del carrito con
+`npm run dev`. El cambio solo afecta a esa tienda.
 
 ### Temas
 

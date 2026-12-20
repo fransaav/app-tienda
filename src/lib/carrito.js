@@ -1,5 +1,6 @@
 import { reactive, computed, watch } from 'vue'
 import { estado, precio, ubicacion } from './tienda.js'
+import { textosModo } from './modos.js'
 
 const CLAVE = `carrito:${ubicacion.slug}`
 
@@ -28,8 +29,10 @@ export function cantidad(id) {
   return Number.isInteger(unidades) ? unidades : 0
 }
 
+// En modo citas cada servicio se elige una sola vez.
 export function cambiar(id, delta) {
-  const n = Math.max(0, Math.min(99, cantidad(id) + delta))
+  const maximo = textosModo(estado.tienda).cantidades ? 99 : 1
+  const n = Math.max(0, Math.min(maximo, cantidad(id) + delta))
   if (n === 0) delete carrito.items[id]
   else carrito.items[id] = n
 }
@@ -42,21 +45,34 @@ export function vaciar() {
 // Líneas del pedido; ignora productos que ya no existen o están agotados.
 export const lineas = computed(() => {
   const productos = estado.tienda?.productos || []
+  const unica = !textosModo(estado.tienda).cantidades
   return Object.entries(carrito.items)
-    .map(([id, cant]) => ({ producto: productos.find((p) => p.id === id), cant }))
+    .map(([id, cant]) => ({ producto: productos.find((p) => p.id === id), cant: unica ? 1 : cant }))
     .filter((l) => l.producto && l.producto.disponible)
 })
 
 export const totalUnidades = computed(() => lineas.value.reduce((s, l) => s + l.cant, 0))
 
-// La barra, el carrito y WhatsApp distinguen un precio pendiente de uno gratuito.
-export const resumen = computed(() => {
-  const cotizadas = lineas.value.filter(({ producto }) => producto.precio != null)
-  const suma = cotizadas.reduce((s, { producto, cant }) => s + producto.precio * cant, 0)
-  const parcial = cotizadas.length > 0 && cotizadas.length < lineas.value.length
+// Los precios actuales ya incluyen el descuento. El ahorro solo se informa.
+export function resumirPedido(items, moneda, textos = textosModo(null)) {
+  const cotizadas = items.filter(({ producto }) => producto.precio != null)
+  let suma = 0
+  let ahorro = 0
+  for (const { producto, cant } of cotizadas) {
+    suma += producto.precio * cant
+    if (producto.precioAntes > producto.precio) {
+      ahorro += (producto.precioAntes - producto.precio) * cant
+    }
+  }
+  const parcial = cotizadas.length > 0 && cotizadas.length < items.length
   return {
     etiqueta: parcial ? 'Subtotal' : 'Total',
-    importe: cotizadas.length ? precio(suma, estado.tienda.moneda) : 'Por cotizar',
+    importe: cotizadas.length ? precio(suma, moneda, textos.sinCosto) : textos.porCotizar,
+    ahorro: ahorro > 0 ? precio(ahorro, moneda) : null,
     parcial,
   }
-})
+}
+
+export const resumen = computed(() =>
+  resumirPedido(lineas.value, estado.tienda?.moneda, textosModo(estado.tienda)),
+)

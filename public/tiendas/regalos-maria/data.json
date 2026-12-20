@@ -2,6 +2,11 @@
   "nombre": "Regalos María",
   "descripcion": "Regalos navideños hechos con cariño en La Paz. Arma tu pedido y te lo confirmamos por WhatsApp.",
   "whatsapp": "59170000000",
+  "mensajePedido": {
+    "plantilla": "comprobante",
+    "emoji": "🎁",
+    "cierre": "¿Me confirmas la disponibilidad de estos regalos? ¡Gracias!"
+  },
   "moneda": "Bs",
   "logo": "img/logo.svg",
   "imagenCompartir": "img/compartir.jpg",
@@ -19,19 +24,19 @@
   "entrega": ["Retiro en tienda", "Envío a domicilio"],
   "productos": [
     {
-      "id": "caja-sorpresa", "nombre": "Caja sorpresa", "subtitulo": "Lista para regalar",
+      "id": "caja-sorpresa", "nombre": "Caja sorpresa", "emoji": "🎁", "subtitulo": "Lista para regalar",
       "precio": 120, "foto": "img/caja.svg", "categoria": "Cajas de regalo",
       "descripcion": "Taza, chocolate, galletas y una tarjeta escrita a mano, en una caja decorada con lazo.",
       "detalles": { "Incluye": "Taza, chocolate, galletas y tarjeta", "Tamaño": "25 × 25 × 12 cm", "Entrega": "En 24 horas" }
     },
     {
-      "id": "canasta-familiar", "nombre": "Canasta familiar", "subtitulo": "Para compartir en Navidad",
+      "id": "canasta-familiar", "nombre": "Canasta familiar", "emoji": "🧺", "subtitulo": "Para compartir en Navidad",
       "precio": 280, "precioAntes": 320, "nota": "Precio de temporada", "foto": "img/canasta.svg", "categoria": "Cajas de regalo",
       "descripcion": "Panetón, chocolates, vino y dulces surtidos en una canasta de mimbre.",
       "detalles": { "Incluye": "Panetón, vino y dulces", "Personas": "4 a 6" }
     },
     {
-      "id": "taza-navidena", "nombre": "Taza personalizada", "subtitulo": "Con el nombre que elijas",
+      "id": "taza-navidena", "nombre": "Taza personalizada", "emoji": "☕", "subtitulo": "Con el nombre que elijas",
       "precio": 45, "foto": "img/taza.svg", "categoria": "Tazas",
       "descripcion": "Taza de cerámica con diseño navideño. Escribe el nombre en la nota del pedido.",
       "detalles": { "Material": "Cerámica", "Capacidad": "350 ml" }

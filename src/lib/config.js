@@ -1,5 +1,22 @@
 // Configuración compartida por la app, el Worker y el validador.
+import { textosModo } from './modos.js'
+
+export { MODOS } from './modos.js'
 export const DOMINIO = 'tienda.ia.bo'
+
+export const PLANTILLAS_PEDIDO = ['comprobante', 'minimalista', 'personalizado', 'compacto']
+
+// Las tiendas pueden cambiar solo los campos que necesiten en su data.json.
+export function opcionesPedido(tienda) {
+  return {
+    plantilla: 'comprobante',
+    saludo: '',
+    ...textosModo(tienda).mensaje,
+    mostrarMapa: true,
+    mostrarAhorro: true,
+    ...tienda.mensajePedido,
+  }
+}
 
 // Subdominios que nunca pueden ser una tienda.
 export const RESERVADOS = ['www', 'admin', 'panel', 'api', 'demo', 'app', 'mail', 'c', 'tiendas', 'assets', 'img']

@@ -2,6 +2,11 @@
   "nombre": "Repostería",
   "descripcion": "Tortas, postres y dulces horneados cada día. Elige tus favoritos y agenda la entrega por WhatsApp.",
   "whatsapp": "59170000001",
+  "mensajePedido": {
+    "plantilla": "comprobante",
+    "emoji": "🧁",
+    "cierre": "¿Me confirmas si pueden preparar mi pedido para esa fecha? ¡Gracias!"
+  },
   "moneda": "Bs",
   "logo": "img/logo.svg",
   "imagenCompartir": "img/compartir.jpg",
@@ -24,7 +29,7 @@
   "entrega": ["Retiro en el local", "Delivery"],
   "productos": [
     {
-      "id": "torta-chocolate", "nombre": "Torta de chocolate", "subtitulo": "Húmeda, con ganache",
+      "id": "torta-chocolate", "nombre": "Torta de chocolate", "emoji": "🎂", "subtitulo": "Húmeda, con ganache",
       "precio": 180, "foto": "img/torta-chocolate.svg", "categoria": "Tortas", "destacado": true,
       "descripcion": "Bizcocho de cacao bañado en ganache de chocolate semiamargo y relleno de dulce de leche. Nuestra receta más pedida.",
       "detalles": { "Porciones": "12 porciones", "Tamaño": "22 cm", "Encargo": "Con 24 h" }
@@ -36,7 +41,7 @@
       "detalles": { "Porciones": "10 porciones", "Encargo": "Con 24 h" }
     },
     {
-      "id": "cheesecake-maracuya", "nombre": "Cheesecake de maracuyá",
+      "id": "cheesecake-maracuya", "nombre": "Cheesecake de maracuyá", "emoji": "🍰",
       "precio": 165, "precioAntes": 185, "foto": "img/cheesecake.svg", "categoria": "Tortas",
       "descripcion": "Base de galleta, crema de queso horneada y coulis de maracuyá.",
       "detalles": { "Porciones": "10 porciones", "Sin horno": "Base crocante" }
@@ -49,7 +54,7 @@
       "disponible": false
     },
     {
-      "id": "cupcakes", "nombre": "Cupcakes decorados", "subtitulo": "Caja de 6",
+      "id": "cupcakes", "nombre": "Cupcakes decorados", "emoji": "🧁", "subtitulo": "Caja de 6",
       "precio": 60, "foto": "img/cupcakes.svg", "categoria": "Postres individuales",
       "descripcion": "Vainilla o chocolate con frosting de colores. Indica los sabores en la nota.",
       "detalles": { "Unidades": "6 unidades", "Sabores": "Vainilla o chocolate" }

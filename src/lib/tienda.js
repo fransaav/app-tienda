@@ -61,8 +61,10 @@ function aplicarColores(data) {
 }
 
 const formatos = {}
-export function precio(valor, moneda) {
+// sinCosto: texto para el precio 0 (en modo citas, "Sin costo").
+export function precio(valor, moneda, sinCosto = null) {
   if (valor == null) return 'Consultar'
+  if (valor === 0 && sinCosto) return sinCosto
   formatos[moneda] ??= new Intl.NumberFormat('es-BO', { maximumFractionDigits: 2 })
   return `${moneda || ''} ${formatos[moneda].format(valor)}`.trim()
 }

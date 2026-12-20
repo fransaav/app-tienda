@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
+import { opcionesPedido, PLANTILLAS_PEDIDO } from '../src/lib/config.js'
 
 const script = join(import.meta.dirname, '..', 'scripts', 'validar.mjs')
 const producto = { id: '123', nombre: 'Taza', precio: 20, foto: 'taza.svg' }
@@ -79,8 +80,65 @@ test('las opciones de entrega deben ser textos distintos y no vacíos', (t) => {
   assert.match(stderr, /"entrega" repetida/)
 })
 
+test('acepta los modos tienda y citas y rechaza otros', (t) => {
+  const { status, stderr } = validar(t, { ...tienda, modo: 'tienda' }, { ...tienda, modo: 'citas' }, { ...tienda, modo: 'turnos' })
+  assert.equal(status, 1)
+  assert.match(stderr, /\[tienda-2\] "modo" debe ser uno de estos: tienda, citas/)
+  assert.doesNotMatch(stderr, /tienda-[01]/)
+})
+
 test('avisa si la vista previa usa un SVG, incluso mediante imagenCompartir', (t) => {
   const { status, stderr } = validar(t, { ...tienda, imagenCompartir: 'taza.svg' })
   assert.equal(status, 0)
   assert.match(stderr, /SVG en la vista previa/)
+})
+
+test('cada negocio conserva sus opciones y hereda solo las que faltan', () => {
+  const cambios = { plantilla: 'compacto', firma: '', cierre: '', mostrarMapa: false, mostrarAhorro: false }
+  const opciones = opcionesPedido({ mensajePedido: cambios })
+  assert.deepEqual(opciones, { ...cambios, saludo: '', emoji: '🛍️' })
+  assert.deepEqual(opcionesPedido(tienda), {
+    plantilla: 'comprobante',
+    saludo: '',
+    cierre: '¿Me confirmas la disponibilidad? ¡Gracias! 😊',
+    firma: 'Pedido desde tienda.ia.bo',
+    emoji: '🛍️',
+    mostrarMapa: true,
+    mostrarAhorro: true,
+  })
+})
+
+test('acepta las cuatro plantillas y los emojis compuestos de tienda y producto', (t) => {
+  const tiendas = PLANTILLAS_PEDIDO.map((plantilla) => ({
+    ...tienda,
+    mensajePedido: { plantilla, emoji: '👩🏽‍🍳', saludo: '¡Hola!', cierre: '', firma: '', mostrarMapa: false, mostrarAhorro: true },
+    productos: [{ ...producto, emoji: '☕' }],
+  }))
+  const { status, stderr } = validar(t, ...tiendas)
+  assert.equal(status, 0, stderr)
+  assert.equal(stderr, '')
+})
+
+test('rechaza los campos, tipos y nombres de plantilla incorrectos en los mensajes de pedido', (t) => {
+  const { status, stderr } = validar(
+    t,
+    { ...tienda, mensajePedido: null },
+    {
+      ...tienda,
+      mensajePedido: {
+        plantilla: 'recibo', emoji: '  ', saludo: true, cierre: null, firma: 3,
+        mostrarMapa: 'false', mostrarAhorro: 0, mostrarPrecio: true,
+      },
+      productos: [{ ...producto, emoji: '☕\n☕' }, { ...producto, id: '456', emoji: 'a'.repeat(17) }],
+    },
+  )
+  assert.equal(status, 1)
+  assert.match(stderr, /"mensajePedido" debe ser un objeto/)
+  assert.match(stderr, /"mensajePedido.plantilla".*comprobante, minimalista, personalizado, compacto/)
+  assert.match(stderr, /"mensajePedido.mostrarPrecio".*desconocida/)
+  for (const campo of ['emoji', 'saludo', 'cierre', 'firma', 'mostrarMapa', 'mostrarAhorro']) {
+    assert.ok(stderr.includes(`"mensajePedido.${campo}"`), stderr)
+  }
+  assert.match(stderr, /producto #1 .*"emoji"/)
+  assert.match(stderr, /producto #2 .*"emoji"/)
 })

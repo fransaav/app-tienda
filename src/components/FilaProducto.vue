@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import { textosModo } from '../lib/modos.js'
 import { estado, archivo } from '../lib/tienda.js'
 import Cantidad from './Cantidad.vue'
 import BurbujaPrecio from './BurbujaPrecio.vue'
@@ -38,7 +39,7 @@ const sinFondo = computed(() => estado.tienda.fotosSinFondo)
 
       <div class="fila-accion">
         <Cantidad v-if="producto.disponible" :id="producto.id" />
-        <span v-else class="etiqueta-texto">Agotado por ahora</span>
+        <span v-else class="etiqueta-texto">{{ textosModo(estado.tienda).agotadoLargo }}</span>
       </div>
     </div>
   </article>

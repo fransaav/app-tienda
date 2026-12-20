@@ -2,12 +2,22 @@
 import { computed, onMounted, ref } from 'vue'
 import '@fontsource/poppins/latin-700.css'
 import { enlaceWhatsApp } from '../lib/whatsapp.js'
+import { contactoComercial } from '../lib/consultaComercial.js'
 import Icono from '../components/Icono.vue'
+import ConsultaComercial from '../components/ConsultaComercial.vue'
 
-const contacto = (import.meta.env.VITE_CONTACTO || '').replace(/\D/g, '')
-const enlace = /^\d{10,15}$/.test(contacto)
+const contacto = contactoComercial(import.meta.env.VITE_CONTACTO)
+// El enlace directo sirve para abrir en otra pestaña. El clic normal abre el formulario.
+const enlace = contacto
   ? enlaceWhatsApp(contacto, '¡Hola! Quiero un catálogo para mi negocio. ¿Me cuentan cuánto cuesta y cómo empezar?')
   : null
+const consulta = ref(null)
+function abrirConsulta(evento) {
+  if (!contacto || evento.ctrlKey || evento.metaKey || evento.shiftKey) return
+  evento.preventDefault()
+  menuAbierto.value = false
+  consulta.value.abrir()
+}
 const menuAbierto = ref(false)
 const botonMenu = ref(null)
 const anio = new Date().getFullYear()
@@ -60,7 +70,7 @@ const importe = computed(() => unidades.value * 180)
             {{ item.nombre }}
           </a>
         </nav>
-        <a class="accion oscura" :href="enlace || '/c/reposteria/'" :target="enlace ? '_blank' : null" rel="noopener">
+        <a class="accion oscura" :href="enlace || '/c/reposteria/'" @click="abrirConsulta" :target="enlace ? '_blank' : null" rel="noopener">
           {{ enlace ? 'Hablemos' : 'Probar demo' }} <Icono nombre="flecha" class="diagonal" />
         </a>
       </div>
@@ -80,7 +90,7 @@ const importe = computed(() => unidades.value * 180)
             Creamos tu catálogo con fotos y precios. Tus clientes eligen qué comprar y te envían el pedido completo por WhatsApp.
           </p>
           <div class="acciones">
-            <a v-if="enlace" class="accion principal" :href="enlace" target="_blank" rel="noopener">
+            <a v-if="enlace" class="accion principal" :href="enlace" @click="abrirConsulta" target="_blank" rel="noopener">
               <Icono nombre="whatsapp" /> Quiero mi catálogo
             </a>
             <a class="accion" :class="enlace ? 'borde' : 'principal'" href="#ejemplos">
@@ -172,7 +182,7 @@ const importe = computed(() => unidades.value * 180)
       <section id="preguntas" class="ancho bloque preguntas" aria-labelledby="preguntas-titulo">
         <div>
           <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
-          <a v-if="enlace" class="consulta" :href="enlace" target="_blank" rel="noopener">
+          <a v-if="enlace" class="consulta" :href="enlace" @click="abrirConsulta" target="_blank" rel="noopener">
             Consultar por WhatsApp <Icono nombre="flecha" class="diagonal" />
           </a>
         </div>
@@ -189,7 +199,7 @@ const importe = computed(() => unidades.value * 180)
       <div class="ancho">
         <div class="cierre">
           <h2>{{ enlace ? '¿Armamos tu catálogo?' : 'Prueba un catálogo' }}</h2>
-          <a v-if="enlace" :href="enlace" class="accion clara" target="_blank" rel="noopener">
+          <a v-if="enlace" :href="enlace" @click="abrirConsulta" class="accion clara" target="_blank" rel="noopener">
             <Icono nombre="whatsapp" /> Quiero mi catálogo
           </a>
           <a v-else class="accion clara" href="#ejemplos">Ver ejemplos <Icono nombre="flecha" /></a>
@@ -200,6 +210,8 @@ const importe = computed(() => unidades.value * 180)
         </div>
       </div>
     </footer>
+
+    <ConsultaComercial v-if="contacto" ref="consulta" :contacto="contacto" />
   </div>
 </template>
 

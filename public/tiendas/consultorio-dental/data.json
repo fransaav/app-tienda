@@ -1,0 +1,105 @@
+{
+  "nombre": "Sonríe Consultorio Dental",
+  "descripcion": "Odontología general, estética y ortodoncia. Elige el servicio que te interesa y solicita tu cita por WhatsApp.",
+  "whatsapp": "59170000002",
+  "modo": "citas",
+  "mensajePedido": {
+    "plantilla": "comprobante",
+    "emoji": "🦷",
+    "saludo": "Hola, quisiera solicitar una cita.",
+    "mostrarAhorro": false
+  },
+  "moneda": "Bs",
+  "logo": "img/logo.svg",
+  "imagenCompartir": "img/compartir.jpg",
+  "tema": "afiche",
+  "vista": "menu",
+  "fotosSinFondo": true,
+  "colores": { "primario": "#0b8db3", "secundario": "#0b4f6c", "acento": "#9be7e0" },
+  "portada": {
+    "etiqueta": "Dra. Ana Rojas · Cirujana dentista",
+    "titulo": "Sonríe",
+    "imagen": "img/portada.svg",
+    "insignia": { "arriba": "Primera", "grande": "Eval.", "abajo": "sin costo" },
+    "datos": ["🩺 Evaluación inicial sin costo", "👶 Atención a niños", "💳 Pago en cuotas para ortodoncia"]
+  },
+  "pedirFecha": true,
+  "anticipacionDias": 0,
+  "notaEjemplo": "Ej. prefiero por la tarde / tengo sensibilidad en una muela",
+  "horario": "Lun a Vie, 9:00 – 19:00 · Sáb, 9:00 – 13:00",
+  "direccion": "Av. 6 de Agosto, Sopocachi, La Paz",
+  "redes": { "instagram": "demo.sonrie", "facebook": "demo.sonrie" },
+  "entrega": ["Primera consulta", "Ya soy paciente"],
+  "productos": [
+    {
+      "id": "evaluacion", "nombre": "Evaluación y diagnóstico", "subtitulo": "Primera consulta",
+      "precio": 0, "foto": "img/evaluacion.svg", "categoria": "Consulta", "destacado": true,
+      "descripcion": "Revisión completa de dientes y encías, diagnóstico y plan de tratamiento con presupuesto. Ideal si no sabes qué necesitas.",
+      "detalles": { "Duración": "30 min", "Incluye": "Plan de tratamiento" }
+    },
+    {
+      "id": "urgencia", "nombre": "Atención de urgencia", "subtitulo": "Dolor, golpe o inflamación",
+      "precio": 150, "foto": "img/urgencia.svg", "categoria": "Consulta",
+      "descripcion": "Atención el mismo día para aliviar el dolor. Escríbenos y te damos el primer horario libre.",
+      "detalles": { "Atención": "Mismo día" }
+    },
+    {
+      "id": "limpieza", "nombre": "Limpieza dental", "subtitulo": "Profilaxis y destartraje",
+      "precio": 200, "foto": "img/limpieza.svg", "categoria": "Prevención", "destacado": true,
+      "descripcion": "Eliminación de sarro y placa con ultrasonido y pulido. Recomendada cada 6 meses.",
+      "detalles": { "Duración": "45 min", "Frecuencia": "Cada 6 meses" }
+    },
+    {
+      "id": "fluor", "nombre": "Aplicación de flúor y sellantes",
+      "precio": 120, "foto": "img/fluor.svg", "categoria": "Prevención",
+      "descripcion": "Protege el esmalte y las fosas de las muelas para prevenir caries, sobre todo en niños y adolescentes."
+    },
+    {
+      "id": "odontopediatria", "nombre": "Consulta para niños", "subtitulo": "Odontopediatría",
+      "precio": 150, "foto": "img/ninos.svg", "categoria": "Prevención",
+      "descripcion": "Revisión, limpieza y consejos de higiene en un ambiente tranquilo para los más pequeños.",
+      "detalles": { "Edad": "Desde 2 años" }
+    },
+    {
+      "id": "curacion", "nombre": "Curación de caries", "subtitulo": "Resina del color del diente",
+      "precio": 180, "foto": "img/curacion.svg", "categoria": "Tratamientos",
+      "descripcion": "Retiramos la caries y restauramos el diente con resina estética. El precio es por pieza.",
+      "detalles": { "Precio": "Por pieza", "Duración": "40 min" }
+    },
+    {
+      "id": "endodoncia", "nombre": "Endodoncia", "subtitulo": "Tratamiento de conducto",
+      "precio": null, "foto": "img/endodoncia.svg", "categoria": "Tratamientos",
+      "descripcion": "Salva un diente con el nervio dañado. El costo depende de la pieza y se define en la evaluación."
+    },
+    {
+      "id": "extraccion", "nombre": "Extracción simple",
+      "precio": 200, "foto": "img/extraccion.svg", "categoria": "Tratamientos",
+      "descripcion": "Extracción de una pieza con anestesia local. Las muelas del juicio se cotizan tras la radiografía.",
+      "detalles": { "Precio": "Por pieza" }
+    },
+    {
+      "id": "blanqueamiento", "nombre": "Blanqueamiento dental", "subtitulo": "En consultorio",
+      "precio": 900, "foto": "img/blanqueamiento.svg", "categoria": "Estética", "destacado": true,
+      "descripcion": "Aclara varios tonos en una sesión. Antes hacemos una limpieza y revisamos que no haya sensibilidad.",
+      "detalles": { "Sesiones": "1 a 2", "Requisito": "Limpieza previa" }
+    },
+    {
+      "id": "carillas", "nombre": "Carillas de resina",
+      "precio": null, "foto": "img/carillas.svg", "categoria": "Estética",
+      "descripcion": "Corrigen forma, color y pequeños espacios. Cotizamos según el número de piezas.",
+      "detalles": { "Precio": "Por pieza" }
+    },
+    {
+      "id": "brackets", "nombre": "Ortodoncia con brackets", "subtitulo": "Metálicos o estéticos",
+      "precio": null, "foto": "img/brackets.svg", "categoria": "Ortodoncia",
+      "descripcion": "Alineamos tus dientes y corregimos la mordida. Incluye controles mensuales; el presupuesto se arma tras la evaluación.",
+      "detalles": { "Duración": "12 a 24 meses", "Pago": "En cuotas" }
+    },
+    {
+      "id": "alineadores", "nombre": "Alineadores transparentes",
+      "precio": null, "foto": "img/alineadores.svg", "categoria": "Ortodoncia",
+      "descripcion": "Ortodoncia casi invisible con férulas removibles. Te decimos si eres candidato en la primera consulta.",
+      "disponible": false
+    }
+  ]
+}

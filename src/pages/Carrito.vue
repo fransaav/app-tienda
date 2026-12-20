@@ -1,12 +1,16 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { estado, archivo, precio } from '../lib/tienda.js'
-import { carrito, lineas, resumen, vaciar } from '../lib/carrito.js'
+import { carrito, cambiar, lineas, resumen, vaciar } from '../lib/carrito.js'
 import { prepararEntrega } from '../lib/entrega.js'
+import { textosModo } from '../lib/modos.js'
 import { mensajePedido, enlaceWhatsApp } from '../lib/whatsapp.js'
+import { crearCodigo, fechaHoraPedido } from '../lib/referencia.js'
 import Cantidad from '../components/Cantidad.vue'
+import VistaMensaje from '../components/VistaMensaje.vue'
 
 const t = computed(() => estado.tienda)
+const x = computed(() => textosModo(t.value))
 const hoy = ref(new Date())
 const entrega = computed(() => prepararEntrega(t.value, carrito.cliente, hoy.value))
 const pista = computed(() => carrito.cliente.nombre.trim() ? entrega.value.pista : 'Escribe tu nombre para continuar.')
@@ -40,26 +44,32 @@ function verificarPedido(evento) {
   if (!listo.value) evento.preventDefault()
 }
 
-const enlace = computed(() =>
-  enlaceWhatsApp(
-    t.value.whatsapp,
-    mensajePedido({
-      tienda: t.value,
-      lineas: lineas.value,
-      resumen: resumen.value,
-      cliente: entrega.value.cliente,
-    }),
-  ),
+// La vista previa y el enlace comparten el código. La hora se actualiza cada minuto.
+const codigo = crearCodigo()
+const ahora = ref(new Date())
+let reloj
+onMounted(() => { reloj = setInterval(() => { ahora.value = new Date() }, 30_000) })
+onUnmounted(() => clearInterval(reloj))
+
+const texto = computed(() =>
+  mensajePedido({
+    tienda: t.value,
+    lineas: lineas.value,
+    resumen: resumen.value,
+    cliente: entrega.value.cliente,
+    referencia: { codigo, fechaHora: fechaHoraPedido(ahora.value) },
+  }),
 )
+const enlace = computed(() => enlaceWhatsApp(t.value.whatsapp, texto.value))
 </script>
 
 <template>
   <section class="carrito">
-    <h1>Tu pedido</h1>
+    <h1>{{ x.titulo }}</h1>
 
     <div v-if="!lineas.length" class="vacio">
-      <p>Todavía no agregaste productos.</p>
-      <RouterLink to="/" class="btn">Ver catálogo</RouterLink>
+      <p>{{ x.vacio }}</p>
+      <RouterLink to="/" class="btn">{{ x.verCatalogo }}</RouterLink>
     </div>
 
     <template v-else>
@@ -68,11 +78,13 @@ const enlace = computed(() =>
           <img :src="archivo(producto.foto)" alt="" />
           <div class="linea-info">
             <strong>{{ producto.nombre }}</strong>
-            <small>{{ producto.precio == null ? 'Por cotizar' : precio(producto.precio, t.moneda) + ' c/u' }}</small>
+            <small v-if="x.cantidades">{{ producto.precio == null ? x.porCotizar : precio(producto.precio, t.moneda) + ' c/u' }}</small>
+            <small v-else-if="producto.subtitulo">{{ producto.subtitulo }}</small>
           </div>
-          <Cantidad :id="producto.id" />
+          <Cantidad v-if="x.cantidades" :id="producto.id" />
+          <button v-else class="quitar" @click="cambiar(producto.id, -1)">Quitar</button>
           <span class="linea-sub">
-            {{ producto.precio == null ? '—' : precio(producto.precio * cant, t.moneda) }}
+            {{ producto.precio == null ? (x.cantidades ? '—' : x.porCotizar) : precio(producto.precio * cant, t.moneda, x.sinCosto) }}
           </span>
         </li>
       </ul>
@@ -80,8 +92,9 @@ const enlace = computed(() =>
       <p class="total">
         {{ resumen.etiqueta }} <strong>{{ resumen.importe }}</strong>
       </p>
+      <p v-if="resumen.ahorro" class="ahorro">Ahorras {{ resumen.ahorro }}</p>
       <p v-if="resumen.parcial" class="nota-chica">
-        Falta sumar los productos por cotizar. El negocio te confirmará el total.
+        {{ x.faltaCotizar }}
       </p>
 
       <form class="datos" @submit.prevent>
@@ -91,7 +104,7 @@ const enlace = computed(() =>
         </label>
 
         <fieldset v-if="entrega.opciones.length">
-          <legend>Entrega</legend>
+          <legend>{{ x.entrega }}</legend>
           <label v-for="op in entrega.opciones" :key="op" class="opcion">
             <input v-model="carrito.cliente.entrega" type="radio" name="entrega" :value="op" required />
             {{ op }}
@@ -104,18 +117,23 @@ const enlace = computed(() =>
         </label>
 
         <label v-if="t.pedirFecha">
-          Fecha de entrega
+          {{ x.fecha }}
           <input v-model="carrito.cliente.fecha" type="date" :min="entrega.fechaMinima" required />
           <small v-if="t.anticipacionDias" class="nota-chica">
-            Pedidos con al menos {{ t.anticipacionDias }} día{{ t.anticipacionDias > 1 ? 's' : '' }} de anticipación.
+            {{ x.anticipacion }} {{ t.anticipacionDias }} día{{ t.anticipacionDias > 1 ? 's' : '' }} de anticipación.
           </small>
         </label>
 
         <label>
           Nota (opcional)
-          <textarea v-model="carrito.cliente.nota" rows="2" :placeholder="t.notaEjemplo || 'Ej. envolver para regalo'" />
+          <textarea v-model="carrito.cliente.nota" rows="2" :placeholder="t.notaEjemplo || x.notaEjemplo" />
         </label>
       </form>
+
+      <details class="vista-previa">
+        <summary>Ver el mensaje que se enviará</summary>
+        <VistaMensaje :texto="texto" />
+      </details>
 
       <a
         :href="listo ? enlace : undefined"
@@ -127,13 +145,13 @@ const enlace = computed(() =>
         @click="verificarPedido"
         @auxclick="verificarPedido"
       >
-        Pedir por WhatsApp
+        {{ x.boton }}
       </a>
       <p v-if="!listo" class="nota-chica centrado">
         {{ pista }}
       </p>
 
-      <button class="vaciar" @click="vaciar">Vaciar pedido</button>
+      <button class="vaciar" @click="vaciar">{{ x.vaciar }}</button>
     </template>
   </section>
 </template>

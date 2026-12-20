@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { estado, archivo, urlCatalogo } from '../lib/tienda.js'
 import { enlaceWhatsApp } from '../lib/whatsapp.js'
 import Icono from './Icono.vue'
+import { textosModo } from '../lib/modos.js'
 
 const t = computed(() => estado.tienda)
 const anio = new Date().getFullYear()
@@ -76,7 +77,7 @@ async function compartir() {
             <Icono nombre="ubicacion" />
             <a :href="mapa" target="_blank" rel="noopener">{{ t.direccion }}</a>
           </li>
-          <li v-if="t.entrega?.length"><Icono nombre="entrega" /> <span>{{ t.entrega.join(' · ') }}</span></li>
+          <li v-if="t.entrega?.length && textosModo(t).entregaEnPie"><Icono nombre="entrega" /> <span>{{ t.entrega.join(' · ') }}</span></li>
         </ul>
       </section>
 

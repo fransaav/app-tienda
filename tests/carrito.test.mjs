@@ -50,7 +50,7 @@ test('el subtotal mixto solo suma precios conocidos y vuelve a ser total al quit
   cambiar('tarjeta', -1)
   assert.match(mensaje(), /Total: Bs 90/)
   assert.doesNotMatch(mensaje(), /Subtotal|Falta sumar/)
-  assert.match(mensaje(), /Nombre: Ana María\nNota: Taza & tarjeta/)
+  assert.match(mensaje(), /Nombre: Ana María\n\n📝 Nota: Taza & tarjeta/)
 })
 
 test('el importe cero sigue siendo válido con productos gratuitos', () => {
