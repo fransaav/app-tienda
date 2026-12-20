@@ -33,19 +33,35 @@ button, input, textarea { font: inherit; color: inherit; }
 
 /* ---------- Estructura ---------- */
 .cabecera {
-  position: sticky; top: 0; z-index: 10;
+  position: sticky; top: 0; z-index: 20;
   background: rgba(255, 255, 255, .94); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--borde);
-  padding: 10px 16px;
+  padding: 16px;
+  transition: padding .25s ease, box-shadow .25s ease, transform .3s ease, opacity .3s ease;
 }
-.marca-tienda { display: flex; align-items: center; gap: 12px; text-decoration: none; max-width: 1080px; margin: 0 auto; }
-.cabecera .logo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
-.cabecera strong { display: block; font-family: var(--titulos); font-weight: 700; font-size: 1.15rem; text-transform: uppercase; color: var(--tinta); }
-.cabecera small { display: block; color: var(--suave); font-size: .75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.marca-tienda { display: flex; align-items: center; gap: 14px; text-decoration: none; max-width: 1080px; margin: 0 auto; }
+.cabecera .logo { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; transition: width .25s ease, height .25s ease; }
+.cabecera strong { display: block; font-family: var(--titulos); font-weight: 700; font-size: 1.3rem; text-transform: uppercase; color: var(--tinta); transition: font-size .25s ease; }
+.cabecera small {
+  display: block; color: var(--suave); font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-height: 1.4em; transition: max-height .25s ease, opacity .2s ease;
+}
+/* Versión encogida al bajar */
+.cabecera.encogida { padding: 7px 16px; box-shadow: 0 4px 18px rgba(0, 0, 0, .08); }
+.cabecera.encogida .logo { width: 34px; height: 34px; }
+.cabecera.encogida strong { font-size: 1rem; }
+.cabecera.encogida small { max-height: 0; opacity: 0; }
+/* En el catálogo la portada es la cabecera grande: la barra compacta queda fija
+   arriba (sin ocupar espacio) y entra deslizándose al pasar la portada. */
+.cabecera-inicio { position: fixed; left: 0; right: 0; transform: translateY(-100%); opacity: 0; pointer-events: none; }
+.cabecera-inicio.encogida { transform: none; opacity: 1; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .cabecera, .cabecera .logo, .cabecera strong, .cabecera small { transition: none; }
+}
 .marca-tienda > div { min-width: 0; }
 
 .contenido { max-width: 1080px; margin: 0 auto; padding: 0 18px 80px; }
-.cabecera + .contenido { padding-top: 20px; }
+.cabecera:not(.cabecera-inicio) + .contenido { padding-top: 20px; }
 
 /* ---------- Pie de página (tema afiche: oscuro con acento lima) ---------- */
 .pie {
